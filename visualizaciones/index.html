@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sociología en los Diarios Argentinos · Wrapped</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,700&display=swap">
+  <style>
+    :root { --ink:#21172d; --muted:#756b80; --line:#e6dff0; --accent:#6b1bcf; --soft:#f5efff; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:linear-gradient(145deg,#160d20,#35105f 70%,#6b1bcf);
+      font:15px/1.45 "Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:820px; min-height:100vh; margin:auto; padding:28px 20px 34px; }
+    .project-link { display:block; color:#eadcff; text-align:right; font-size:11px; text-decoration:none; margin-bottom:12px; opacity:.85; }
+    .project-link:hover { color:white; }
+    header { display:flex; justify-content:space-between; gap:20px; align-items:end; margin-bottom:28px; }
+    h1,h2,p { margin:0; } h1 { font-size:clamp(28px,5vw,52px); line-height:1; }
+    h2 { font-size:20px; margin-bottom:14px; } .eyebrow { color:var(--accent); font-weight:700;
+      text-transform:uppercase; letter-spacing:.12em; font-size:11px; }
+    .status { color:#92400e; background:#fffbeb; border:1px solid #fde68a; padding:9px 12px; border-radius:10px; }
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+    .card, section { background:white; border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .metric strong { display:block; font-size:30px; margin-top:4px; } .metric span,.note { color:var(--muted); }
+    .columns { display:grid; grid-template-columns:1.15fr .85fr; gap:16px; margin-bottom:16px; }
+    .bars { display:flex; align-items:end; gap:6px; height:210px; padding-top:20px; }
+    .bar-wrap { flex:1; height:100%; display:flex; flex-direction:column; justify-content:end; align-items:center; gap:5px; }
+    .bar { width:100%; min-height:2px; background:linear-gradient(#8b5cf6,#c4b5fd); border-radius:5px 5px 0 0; }
+    .bar-label { font-size:11px; color:var(--muted); } .bar-value { font-size:10px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:7px 4px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-size:12px; } td:last-child,th:last-child { text-align:right; }
+    .topic-row { display:grid; grid-template-columns:35px 1fr 55px; gap:8px; align-items:center; margin:8px 0; }
+    .track { height:8px; background:#eee; border-radius:99px; overflow:hidden; } .fill { height:100%; background:var(--accent); }
+    .comparison { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .year { font-size:18px; font-weight:700; }
+    .story { min-height:calc(100vh - 76px); display:flex; flex-direction:column; justify-content:center;
+      border:0; border-radius:24px; padding:clamp(28px,7vw,70px); box-shadow:0 22px 70px #0b061244; }
+    .story h1 { max-width:780px; font-size:clamp(42px,9vw,80px); } .story h2 { font-size:clamp(25px,4vw,42px); max-width:800px; }
+    .story-lead { font-size:clamp(18px,2.5vw,25px); color:var(--muted); max-width:720px; margin-top:16px; }
+    .story-number { color:var(--accent); font-size:12px; font-weight:700; letter-spacing:.12em;
+      text-transform:uppercase; margin-bottom:18px; }
+    .story-actions { display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
+    .story-button { border:1px solid var(--accent); background:white; color:var(--accent);
+      border-radius:999px; padding:9px 15px; cursor:pointer; font:inherit; }
+    .story-button:hover { background:#e9f5f5; } .story-button:disabled { opacity:.35; cursor:default; }
+    .story-progress { color:var(--muted); font-size:13px; }
+    .heatmap { display:grid; gap:3px; overflow:auto; } .heat-row { display:grid; grid-template-columns:180px repeat(12, minmax(22px,1fr)); gap:3px; min-width:540px; }
+    .heat-cell { min-height:25px; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:9px; color:#3b0764; }
+    .heat-label { font-size:11px; padding:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .heat-month { color:var(--muted); font-size:10px; text-align:center; padding:3px 0; }
+    .future { border-left:4px solid #e5e7eb; padding-left:18px; color:var(--muted); }
+    footer { margin-top:20px; color:var(--muted); font-size:13px; }
+    .project-footer { border-top:1px solid var(--line); padding-top:18px; }
+    .error { color:#b42318; }
+    @media (max-width:760px) { header,.columns,.comparison { display:block; } header>* { margin-bottom:12px; }
+      .grid { grid-template-columns:repeat(2,1fr); } section { margin-bottom:16px; } }
+  </style>
+</head>
+<body>
+<a class="project-link" href="https://www.recursossociologicos.ar/" target="_blank" rel="noopener">Recursos Sociológicos · UFLO ↗</a>
+<main id="app"><p>Cargando datos visuales…</p></main>
+<script>
+const fmt = n => Number(n || 0).toLocaleString("es-AR");
+const esc = s => String(s ?? "Sin etiqueta").replace(/[&<>"']/g, c =>
+  ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const period = d => `${d.period_from} a ${d.period_to}`;
+const load = year => fetch(`../exportaciones/${year}/wrapped_data.json`).then(r => {
+  if (!r.ok) throw new Error(`No se pudo cargar ${year}`); return r.json();
+});
+let data, screen = 0;
+const screenCount = 15;
+const demoLLM = {
+  note: "Datos sintéticos de demostración · no son resultados publicados",
+  centralidad: [["Central",42],["Secundaria",31],["Incidental",38],["Indeterminada",9]],
+  roles: [["Especialista consultado",36],["Persona citada",29],["Entrevistada/o",24],
+    ["Protagonista",15],["Autora/or",10],["Referencia histórica",6]]
+};
+const demoDiccionarios = {
+  note: "Datos sintéticos de demostración · diccionarios todavía no procesados",
+  instituciones: [["UBA",42],["CONICET",31],["FLACSO",19],["UNSAM",14],["UNLP",11]],
+  personas: [["Maristella Svampa",38],["Gabriel Kessler",29],["Ana Wortman",22],
+    ["Paula Canelo",17],["Javier Auyero",13]],
+  autores: [["Karl Marx",56],["Max Weber",43],["Émile Durkheim",31],
+    ["Pierre Bourdieu",27],["Michel Foucault",21]],
+  temas: [["Karl Marx", [["Trabajo y desigualdad",24],["Política y sociedad",18],["Educación",7]]],
+    ["Max Weber", [["Política y sociedad",19],["Trabajo y desigualdad",12],["Cultura",8]]],
+    ["Émile Durkheim", [["Educación",15],["Relaciones sociales",10],["Política y sociedad",6]]]]
+};
+const metric = (label, value) => `<div class="card metric"><span>${label}</span><strong>${fmt(value)}</strong></div>`;
+function monthly(d) {
+  const max = Math.max(...d.monthly.map(x => x.noticias));
+  return `<div class="bars">${d.monthly.map(x => `<div class="bar-wrap" title="${fmt(x.noticias)} noticias">
+    <span class="bar-value">${fmt(x.noticias)}</span><div class="bar" style="height:${x.noticias/max*165}px"></div>
+    <span class="bar-label">${esc(x.mes)}</span></div>`).join("")}</div>`;
+}
+function topicRows(d) {
+  return d.topics.dominant.slice(0, 10).map(x => `<div class="topic-row"><b>T${x.topic}</b><div><div>${esc(x.label)}</div>
+    <div class="track"><div class="fill" style="width:${x.porcentaje}%"></div></div></div><span>${x.porcentaje}%</span></div>`).join("");
+}
+function heatmap(d) {
+  const selected = d.topics.weighted.slice(0, 8).map(x => x.topic);
+  const months = Array.from({length: 12}, (_, i) => i + 1);
+  const values = d.topic_time.filter(x => selected.includes(x.topic));
+  const max = Math.max(...values.map(x => x.peso_relativo));
+  const label = t => (d.topics.weighted.find(x => x.topic === t) || {}).label;
+  const cell = (topic, month) => {
+    const x = values.find(v => v.topic === topic && v.mes_num === month);
+    const opacity = x ? Math.max(.08, x.peso_relativo / max) : 0;
+    return `<div class="heat-cell" title="T${topic} · ${months[month - 1]}: ${x ? x.peso_relativo : 0}%"
+      style="background:rgba(107,27,207,${opacity})">${x ? x.peso_relativo : ""}</div>`;
+  };
+  return `<div class="heatmap"><div class="heat-row"><div></div>
+    ${months.map(m => `<div class="heat-month">${m}</div>`).join("")}</div>
+    ${selected.map(topic => `<div class="heat-row"><div class="heat-label" title="${esc(label(topic))}">
+      T${topic} · ${esc(label(topic))}</div>${months.map(m => cell(topic, m)).join("")}</div>`).join("")}</div>`;
+}
+function compare(a,b) {
+  const comparable = (d) => d.monthly.filter(x => x.mes_num <= 11).reduce((s,x) => s+x.noticias, 0);
+  return `<div class="comparison"><div class="card"><div class="year">2025</div>
+     <p>${fmt(a.metrics.noticias)} noticias · ${period(a)}</p><p class="note">${fmt(comparable(a))} noticias · enero–noviembre</p></div>
+     <div class="card"><div class="year">2026</div><p>${fmt(b.metrics.noticias)} noticias · ${period(b)}</p>
+    <p class="note">corte de la edición</p></div></div>`;
+}
+function demoBars(items) {
+  const max = Math.max(...items.map(x => x[1]));
+  return `<div style="margin-top:28px">${items.map(x => `<div class="topic-row">
+    <b>${esc(x[0])}</b><div class="track"><div class="fill" style="width:${x[1]/max*100}%"></div></div>
+    <span>${x[1]}</span></div>`).join("")}</div>`;
+}
+function dictionaryRows(items) {
+  const max = Math.max(...items.map(x => x[1]));
+  return `<div style="margin-top:24px">${items.map((x, i) => `<div class="topic-row">
+    <b>${i + 1}</b><div><div>${esc(x[0])}</div><div class="track">
+    <div class="fill" style="width:${x[1]/max*100}%"></div></div></div><span>${x[1]}</span></div>`).join("")}</div>`;
+}
+function authorTopics() {
+  return demoDiccionarios.temas.map(x => `<div class="card" style="margin-top:10px">
+    <b>${esc(x[0])}</b>${x[1].map(y => `<div class="topic-row" style="margin:8px 0">
+      <span></span><div>${esc(y[0])}<div class="track"><div class="fill" style="width:${y[1]/24*100}%"></div></div></div><span>${y[1]}</span></div>`).join("")}</div>`).join("");
+}
+function story(n, body) {
+  return `<section class="card story"><div class="story-number">${n} / ${screenCount}</div>${body}
+    <div class="story-actions"><button class="story-button" onclick="go(-1)" ${screen === 0 ? "disabled" : ""}>← Anterior</button>
+    <span class="story-progress">Desplazate por la historia</span>
+    <button class="story-button" onclick="go(1)" ${screen === screenCount-1 ? "disabled" : ""}>Siguiente →</button></div></section>`;
+}
+function render() {
+  const a = data[0], b = data[1], d = b;
+  const bodies = [
+       `<div class="eyebrow">Wrapped 2026 · prototipo</div><h1>Sociología en los Diarios Argentinos</h1>
+       <p class="story-lead">Noticias y menciones relacionadas con la sociología y los sociólogos.</p>
+       <p class="note" style="margin-top:24px">Edición 2026 · ${period(d)}</p>`,
+    `<h2>¿Qué buscamos describir?</h2><p class="story-lead">Describir las menciones de la sociología y los sociólogos en los diarios argentinos.</p>
+      <p class="note" style="margin-top:24px">El corpus reúne noticias relevadas por el pipeline del proyecto. No representa exhaustivamente toda la presencia de la sociología en los medios.</p>`,
+     `<h2>¿Cuánto aparece la sociología en este corpus?</h2><p class="story-lead">La edición ${period(d)} reúne:</p>
+      <div class="grid" style="margin-top:28px">${metric("Noticias",d.metrics.noticias)}${metric("Medios",d.metrics.medios)}
+      ${metric("Menciones",d.metrics.menciones)}${metric("Párrafos con mención",d.metrics.parrafos_mencion)}</div>
+      <p class="note">Una noticia, un párrafo con mención y una mención son unidades distintas.</p>`,
+    `<h2>¿Cuándo aparecen más noticias relacionadas con la sociología?</h2>${monthly(d)}
+       <p class="story-lead" style="font-size:17px">Período analizado: ${period(d)}.</p>
+      <p class="note">Unidad: documentos válidos.</p>`,
+     `<h2>¿Sobre qué tema tratan estas noticias?</h2>${topicRows(d)}
+       <p class="note">Los tópicos provienen de una asignación STM exploratoria. Sus etiquetas no son categorías teóricas definitivas.</p>`,
+     `<h2>¿Cómo cambia el peso de los tópicos?</h2>${heatmap(d)}
+       <p class="note">Se muestran los ocho tópicos con mayor peso relativo. Cada celda indica el porcentaje mensual.</p>`,
+     `<h2>¿Qué cambia entre 2025 y 2026?</h2>${compare(a,b)}
+       <p class="story-lead" style="font-size:17px">La comparación debe leer cada edición según su período declarado y no asumir que tienen la misma duración.</p>`,
+    `<h2>¿La sociología aparece como tema central o como mención incidental?</h2>
+       <p class="note">${demoLLM.note}</p>${demoBars(demoLLM.centralidad)}
+       <p class="note" style="margin-top:24px">Pantalla reservada para el subconjunto consensuado de noticias anotadas por dos modelos.</p>`,
+     `<h2>¿Qué papel cumplen los sociólogos en las noticias?</h2>
+        <p class="note">${demoLLM.note}</p>${demoBars(demoLLM.roles)}
+        <p class="note" style="margin-top:24px">Los roles deben calcularse solo con respuestas válidas y elegibles para análisis consensual.</p>`,
+     `<h2>¿Qué instituciones aparecen con mayor frecuencia?</h2>
+        <p class="note">${demoDiccionarios.note}</p>${dictionaryRows(demoDiccionarios.instituciones)}
+        <p class="note" style="margin-top:24px">La métrica propuesta es cantidad de noticias únicas detectadas por diccionario.</p>`,
+     `<h2>¿Qué personas aparecen con mayor frecuencia?</h2>
+        <p class="note">${demoDiccionarios.note}</p>${dictionaryRows(demoDiccionarios.personas)}
+        <p class="note" style="margin-top:24px">El ranking dependerá de las variantes y reglas de normalización del diccionario.</p>`,
+     `<h2>¿Quién creés que fue el sociólogo clásico más mencionado?</h2>
+        <p class="note">${demoDiccionarios.note}</p>
+        <button class="story-button" onclick="document.getElementById('quiz-answer').hidden=false">Revelar resultado</button>
+        <div id="quiz-answer" hidden style="margin-top:24px"><p class="story-lead" style="font-size:20px">En esta demostración: Karl Marx</p>
+        ${dictionaryRows(demoDiccionarios.autores.slice(0,3))}</div>`,
+     `<h2>¿Qué autores clásicos aparecen con mayor frecuencia?</h2>
+        <p class="note">${demoDiccionarios.note}</p>${dictionaryRows(demoDiccionarios.autores)}
+        <p class="note" style="margin-top:24px">Conteo propuesto: noticias únicas con coincidencias del diccionario.</p>`,
+     `<h2>¿Con qué temas aparecen asociados los autores clásicos?</h2>
+        <p class="note">${demoDiccionarios.note}</p>${authorTopics()}
+        <p class="note" style="margin-top:24px">Cruce demostrativo entre diccionario de autores y tópico STM dominante.</p>`,
+     `<h2>Sobre este proyecto</h2><p class="story-lead" style="font-size:18px">Una exploración reproducible de las menciones de la sociología y los sociólogos en los diarios argentinos.</p>
+        <div class="future" style="margin-top:28px"><p><b>Ediciones:</b> 2025 y ${period(b)} para 2026.</p>
+       <p><b>Datos:</b> corpus externo, métricas descriptivas, asignaciones STM y futuras extracciones por diccionario.</p>
+       <p><b>LLM:</b> capa experimental; no equivale a una observación directa ni reemplaza el análisis del corpus.</p>
+       <p><b>Proyecto:</b> Recursos Sociológicos · Universidad de Flores.</p></div>
+        <p class="note" style="margin-top:24px">La metodología completa acompaña esta experiencia.</p>`
+  ];
+  document.querySelector("#app").innerHTML = story(screen + 1, bodies[screen]);
+}
+function go(step) { screen = Math.max(0, Math.min(screenCount - 1, screen + step)); render(); window.scrollTo({top:0, behavior:"smooth"}); }
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+Promise.all([load(2025), load(2026)]).then(x => { data = x; render(); }).catch(e =>
+  document.querySelector("#app").innerHTML = `<p class="error">${esc(e.message)}. Ejecutá primero el script R y serví el proyecto mediante HTTP.</p>`);
+</script>
+</body>
+</html>

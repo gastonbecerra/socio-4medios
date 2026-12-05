@@ -1,0 +1,31 @@
+{
+  "edition_year": 2026,
+  "period_from": "2026-01-01",
+  "period_to": "2026-11-10",
+  "cutoff_date": "2026-12-04",
+  "generated_by": "src/02_preparar_documentos.R",
+  "source_inputs": [
+    "data/entradas.csv",
+    "data/parrafos_filtrados.csv",
+    "data/documentos_sociologia.csv",
+    "data/modelos/sin_parrafos_mencion/documentos_topicos.csv"
+  ],
+  "filters": {
+    "tipo": "noticia",
+    "status_parseo": "ok",
+    "require_text": true,
+    "require_mention": true
+  },
+  "topic_model": "sin_parrafos_mencion",
+  "total_noticias": 2844,
+  "total_medios": 27,
+  "total_parrafos": 62732,
+  "total_parrafos_mencion": 3825,
+  "total_menciones": 4009,
+  "documentos_con_topic": 2828,
+  "documentos_sin_topic": 16,
+  "rango_fechas": {
+    "desde": "2026-01-01",
+    "hasta": "2026-11-10"
+  }
+}

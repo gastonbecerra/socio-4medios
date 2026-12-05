@@ -1,0 +1,1696 @@
+{
+  "schema_version": "1.0.0",
+  "edition_year": 2026,
+  "period_from": "2026-01-01",
+  "period_to": "2026-11-10",
+  "cutoff_date": "2026-12-04",
+  "cutoff_status": "provisional",
+  "source": {
+    "canonical": "WRAPPED_SOURCE_PATH",
+    "inputs": ["data/entradas.csv", "data/parrafos_filtrados.csv", "data/documentos_sociologia.csv", "data/modelos/sin_parrafos_mencion/documentos_topicos.csv"]
+  },
+  "scope": {
+    "unit": "documento",
+    "filters": {
+      "tipo": "noticia",
+      "status_parseo": "ok",
+      "require_text": true,
+      "require_mention": true
+    },
+    "topic_model": "sin_parrafos_mencion",
+    "topic_assignment": "STM exportado: topic_dominante, peso_dominante, label_topic_dominante y topic_1 a topic_15",
+    "llm_status": "experimental_excluded"
+  },
+  "metrics": {
+    "noticias": 2844,
+    "medios": 27,
+    "parrafos": 62732,
+    "parrafos_mencion": 3825,
+    "menciones": 4009,
+    "documentos_con_topic": 2828,
+    "documentos_sin_topic": 16,
+    "rango_fechas": {
+      "desde": "2026-01-01",
+      "hasta": "2026-11-10"
+    }
+  },
+  "monthly": [
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "noticias": 109,
+      "menciones": 152,
+      "parrafos_mencion": 143,
+      "porcentaje": 3.83
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "noticias": 168,
+      "menciones": 234,
+      "parrafos_mencion": 219,
+      "porcentaje": 5.91
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "noticias": 169,
+      "menciones": 238,
+      "parrafos_mencion": 232,
+      "porcentaje": 5.94
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "noticias": 254,
+      "menciones": 343,
+      "parrafos_mencion": 328,
+      "porcentaje": 8.93
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "noticias": 237,
+      "menciones": 355,
+      "parrafos_mencion": 345,
+      "porcentaje": 8.33
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "noticias": 261,
+      "menciones": 365,
+      "parrafos_mencion": 351,
+      "porcentaje": 9.18
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "noticias": 370,
+      "menciones": 512,
+      "parrafos_mencion": 486,
+      "porcentaje": 13.01
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "noticias": 389,
+      "menciones": 529,
+      "parrafos_mencion": 506,
+      "porcentaje": 13.68
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "noticias": 357,
+      "menciones": 504,
+      "parrafos_mencion": 472,
+      "porcentaje": 12.55
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "noticias": 378,
+      "menciones": 508,
+      "parrafos_mencion": 491,
+      "porcentaje": 13.29
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "noticias": 152,
+      "menciones": 269,
+      "parrafos_mencion": 252,
+      "porcentaje": 5.34
+    }
+  ],
+  "media": [
+    {
+      "fuente": "www.infobae.com",
+      "noticias": 836,
+      "menciones": 1173,
+      "porcentaje": 29.4
+    },
+    {
+      "fuente": "www.perfil.com",
+      "noticias": 523,
+      "menciones": 818,
+      "porcentaje": 18.39
+    },
+    {
+      "fuente": "www.lanacion.com.ar",
+      "noticias": 384,
+      "menciones": 507,
+      "porcentaje": 13.5
+    },
+    {
+      "fuente": "www.clarin.com",
+      "noticias": 348,
+      "menciones": 486,
+      "porcentaje": 12.24
+    },
+    {
+      "fuente": "www.lavoz.com.ar",
+      "noticias": 102,
+      "menciones": 125,
+      "porcentaje": 3.59
+    },
+    {
+      "fuente": "www.ambito.com",
+      "noticias": 77,
+      "menciones": 94,
+      "porcentaje": 2.71
+    },
+    {
+      "fuente": "www.eldestapeweb.com",
+      "noticias": 75,
+      "menciones": 99,
+      "porcentaje": 2.64
+    },
+    {
+      "fuente": "www.mdzol.com",
+      "noticias": 60,
+      "menciones": 102,
+      "porcentaje": 2.11
+    },
+    {
+      "fuente": "tn.com.ar",
+      "noticias": 51,
+      "menciones": 63,
+      "porcentaje": 1.79
+    },
+    {
+      "fuente": "www.cronista.com",
+      "noticias": 50,
+      "menciones": 61,
+      "porcentaje": 1.76
+    },
+    {
+      "fuente": "www.lagaceta.com.ar",
+      "noticias": 47,
+      "menciones": 61,
+      "porcentaje": 1.65
+    },
+    {
+      "fuente": "www.losandes.com.ar",
+      "noticias": 47,
+      "menciones": 55,
+      "porcentaje": 1.65
+    },
+    {
+      "fuente": "www.diariodecuyo.com.ar",
+      "noticias": 34,
+      "menciones": 35,
+      "porcentaje": 1.2
+    },
+    {
+      "fuente": "www.elliberal.com.ar",
+      "noticias": 27,
+      "menciones": 63,
+      "porcentaje": 0.95
+    },
+    {
+      "fuente": "www.iprofesional.com",
+      "noticias": 24,
+      "menciones": 34,
+      "porcentaje": 0.84
+    },
+    {
+      "fuente": "www.ellitoral.com",
+      "noticias": 23,
+      "menciones": 43,
+      "porcentaje": 0.81
+    },
+    {
+      "fuente": "www.lacapital.com.ar",
+      "noticias": 22,
+      "menciones": 28,
+      "porcentaje": 0.77
+    },
+    {
+      "fuente": "www.eldia.com",
+      "noticias": 21,
+      "menciones": 28,
+      "porcentaje": 0.74
+    },
+    {
+      "fuente": "www.rionegro.com.ar",
+      "noticias": 18,
+      "menciones": 26,
+      "porcentaje": 0.63
+    },
+    {
+      "fuente": "www.eltribuno.com",
+      "noticias": 16,
+      "menciones": 22,
+      "porcentaje": 0.56
+    },
+    {
+      "fuente": "www.elterritorio.com.ar",
+      "noticias": 15,
+      "menciones": 27,
+      "porcentaje": 0.53
+    },
+    {
+      "fuente": "www.cronica.com.ar",
+      "noticias": 12,
+      "menciones": 15,
+      "porcentaje": 0.42
+    },
+    {
+      "fuente": "www.todojujuy.com",
+      "noticias": 9,
+      "menciones": 14,
+      "porcentaje": 0.32
+    },
+    {
+      "fuente": "www.elonce.com",
+      "noticias": 8,
+      "menciones": 9,
+      "porcentaje": 0.28
+    },
+    {
+      "fuente": "www.lapoliticaonline.com",
+      "noticias": 7,
+      "menciones": 7,
+      "porcentaje": 0.25
+    },
+    {
+      "fuente": "www.tiemposur.com.ar",
+      "noticias": 5,
+      "menciones": 9,
+      "porcentaje": 0.18
+    },
+    {
+      "fuente": "perfil.com",
+      "noticias": 3,
+      "menciones": 5,
+      "porcentaje": 0.11
+    }
+  ],
+  "topics": {
+    "dominant": [
+      {
+        "topic": 9,
+        "label": "9 - personas, vida, jóvenes",
+        "noticias": 409,
+        "porcentaje": 14.46
+      },
+      {
+        "topic": 11,
+        "label": "11 - mundo, social, política",
+        "noticias": 304,
+        "porcentaje": 10.75
+      },
+      {
+        "topic": 3,
+        "label": "3 - pobreza, millones, argentina",
+        "noticias": 272,
+        "porcentaje": 9.62
+      },
+      {
+        "topic": 14,
+        "label": "14 - vida, hace, siempre",
+        "noticias": 242,
+        "porcentaje": 8.56
+      },
+      {
+        "topic": 15,
+        "label": "15 - obra, arte, libro",
+        "noticias": 237,
+        "porcentaje": 8.38
+      },
+      {
+        "topic": 5,
+        "label": "5 - universidad, educación, estudiantes",
+        "noticias": 227,
+        "porcentaje": 8.03
+      },
+      {
+        "topic": 10,
+        "label": "10 - nacional, gobierno, derechos",
+        "noticias": 183,
+        "porcentaje": 6.47
+      },
+      {
+        "topic": 12,
+        "label": "12 - política, derecha, partido",
+        "noticias": 155,
+        "porcentaje": 5.48
+      },
+      {
+        "topic": 6,
+        "label": "6 - dijo, policía, violencia",
+        "noticias": 150,
+        "porcentaje": 5.3
+      },
+      {
+        "topic": 2,
+        "label": "2 - unidos, trump, guerra",
+        "noticias": 146,
+        "porcentaje": 5.16
+      },
+      {
+        "topic": 4,
+        "label": "4 - milei, gobierno, presidente",
+        "noticias": 145,
+        "porcentaje": 5.13
+      },
+      {
+        "topic": 7,
+        "label": "7 - argentina, mundial, fútbol",
+        "noticias": 140,
+        "porcentaje": 4.95
+      },
+      {
+        "topic": 13,
+        "label": "13 - argentina, entonces, creo",
+        "noticias": 137,
+        "porcentaje": 4.84
+      },
+      {
+        "topic": 8,
+        "label": "8 - mujeres, españa, texto",
+        "noticias": 74,
+        "porcentaje": 2.62
+      },
+      {
+        "topic": 1,
+        "label": "1 - estadounidense, español, futbolista",
+        "noticias": 7,
+        "porcentaje": 0.25
+      }
+    ],
+    "weighted": [
+      {
+        "topic": 9,
+        "label": "9 - personas, vida, jóvenes",
+        "peso_relativo": 12.87
+      },
+      {
+        "topic": 11,
+        "label": "11 - mundo, social, política",
+        "peso_relativo": 9.94
+      },
+      {
+        "topic": 3,
+        "label": "3 - pobreza, millones, argentina",
+        "peso_relativo": 9.22
+      },
+      {
+        "topic": 14,
+        "label": "14 - vida, hace, siempre",
+        "peso_relativo": 8.75
+      },
+      {
+        "topic": 5,
+        "label": "5 - universidad, educación, estudiantes",
+        "peso_relativo": 8.3
+      },
+      {
+        "topic": 10,
+        "label": "10 - nacional, gobierno, derechos",
+        "peso_relativo": 7.25
+      },
+      {
+        "topic": 15,
+        "label": "15 - obra, arte, libro",
+        "peso_relativo": 7.17
+      },
+      {
+        "topic": 13,
+        "label": "13 - argentina, entonces, creo",
+        "peso_relativo": 6.13
+      },
+      {
+        "topic": 6,
+        "label": "6 - dijo, policía, violencia",
+        "peso_relativo": 6.12
+      },
+      {
+        "topic": 2,
+        "label": "2 - unidos, trump, guerra",
+        "peso_relativo": 4.99
+      },
+      {
+        "topic": 4,
+        "label": "4 - milei, gobierno, presidente",
+        "peso_relativo": 4.96
+      },
+      {
+        "topic": 7,
+        "label": "7 - argentina, mundial, fútbol",
+        "peso_relativo": 4.96
+      },
+      {
+        "topic": 12,
+        "label": "12 - política, derecha, partido",
+        "peso_relativo": 4.87
+      },
+      {
+        "topic": 8,
+        "label": "8 - mujeres, españa, texto",
+        "peso_relativo": 3.53
+      },
+      {
+        "topic": 1,
+        "label": "1 - estadounidense, español, futbolista",
+        "peso_relativo": 0.95
+      }
+    ]
+  },
+  "topic_time": [
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 0.81
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 11.75
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 6.38
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 2.94
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 6.68
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 5.59
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 2.76
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 2.08
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 11.61
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 12.51
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 10.95
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 4.73
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 5.87
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 9.38
+    },
+    {
+      "mes_num": 1,
+      "mes": "Ene",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 5.96
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 0.92
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 6.28
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 11.53
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 3.95
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 7.04
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 6.28
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 2.85
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 2.11
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 13.92
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 10.53
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 9.49
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 4.09
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 7.65
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 8.32
+    },
+    {
+      "mes_num": 2,
+      "mes": "Feb",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 5.02
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 0.56
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 5.7
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 8.27
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 4.54
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 11.98
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 7.36
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 2.74
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 3.62
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 10.81
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 6.7
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 12.28
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 4.71
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 7.34
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 8.21
+    },
+    {
+      "mes_num": 3,
+      "mes": "Mar",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 5.19
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 1.15
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 6.2
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 9.92
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 4.74
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 8.86
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 6.18
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 3.11
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 3.34
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 12.43
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 8.65
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 9.28
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 5.07
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 5.64
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 8.01
+    },
+    {
+      "mes_num": 4,
+      "mes": "Abr",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 7.42
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 1.24
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 4.57
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 8.72
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 4.4
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 8.5
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 4.65
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 3.94
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 3.51
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 12.48
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 7.22
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 12.22
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 4.85
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 5.59
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 9.16
+    },
+    {
+      "mes_num": 5,
+      "mes": "May",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 8.95
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 1.02
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 3.94
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 8.67
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 5.94
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 7.78
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 5.94
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 8.51
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 4.56
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 12.74
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 8.16
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 9.52
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 3.95
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 6.77
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 7.21
+    },
+    {
+      "mes_num": 6,
+      "mes": "Jun",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 5.29
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 1.24
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 3.95
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 7.91
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 4.86
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 6.9
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 5.53
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 12.46
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 5.08
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 13.65
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 6.14
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 9.43
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 4.38
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 5.4
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 8.27
+    },
+    {
+      "mes_num": 7,
+      "mes": "Jul",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 4.79
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 0.75
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 4.4
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 8.84
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 4.62
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 7.78
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 8.96
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 3.86
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 2.14
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 14.35
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 6.2
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 10.43
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 2.6
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 5.67
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 12.03
+    },
+    {
+      "mes_num": 8,
+      "mes": "Ago",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 7.38
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 0.67
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 4.15
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 12.92
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 3.55
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 8.76
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 4.78
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 3.22
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 3.33
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 15.31
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 5.37
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 9.51
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 3.41
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 6.77
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 9.27
+    },
+    {
+      "mes_num": 9,
+      "mes": "Sep",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 8.97
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 0.86
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 4.44
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 8.92
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 5.65
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 9.11
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 5.1
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 2.75
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 4.07
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 12
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 6.14
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 8.76
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 9.48
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 6.12
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 7.99
+    },
+    {
+      "mes_num": 10,
+      "mes": "Oct",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 8.61
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "peso_relativo": 1.26
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "peso_relativo": 5.63
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "peso_relativo": 6.38
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "peso_relativo": 10.31
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "peso_relativo": 8.03
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "peso_relativo": 7.28
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "peso_relativo": 4.2
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "peso_relativo": 3.51
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "peso_relativo": 7.29
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "peso_relativo": 9.07
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "peso_relativo": 9.35
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "peso_relativo": 6.17
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "peso_relativo": 5.34
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "peso_relativo": 6.12
+    },
+    {
+      "mes_num": 11,
+      "mes": "Nov",
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "peso_relativo": 10.06
+    }
+  ],
+  "quality": {
+    "entradas_total": 11696,
+    "entradas_periodo": 4881,
+    "entradas_periodo_por_tipo": [
+      {
+        "valor": "noticia",
+        "cantidad": 4312
+      },
+      {
+        "valor": "tag",
+        "cantidad": 408
+      },
+      {
+        "valor": "autor",
+        "cantidad": 94
+      },
+      {
+        "valor": "tema",
+        "cantidad": 55
+      },
+      {
+        "valor": "perfil",
+        "cantidad": 10
+      },
+      {
+        "valor": "seccion",
+        "cantidad": 2
+      }
+    ],
+    "entradas_periodo_por_status": [
+      {
+        "valor": "ok",
+        "cantidad": 4060
+      },
+      {
+        "valor": null,
+        "cantidad": 569
+      },
+      {
+        "valor": "texto_corto",
+        "cantidad": 149
+      },
+      {
+        "valor": "sin_texto",
+        "cantidad": 50
+      },
+      {
+        "valor": "texto_muy_corto",
+        "cantidad": 44
+      },
+      {
+        "valor": "error_descarga",
+        "cantidad": 9
+      }
+    ],
+    "entradas_periodo_con_texto": 4253,
+    "entradas_periodo_status_ok": 4060,
+    "entradas_periodo_tipo_noticia": 4312,
+    "entradas_periodo_con_mencion": 2872,
+    "entradas_periodo_duplicadas": 0,
+    "documentos_mencion_fuera_indice": 0,
+    "documentos_sociologia_total": 6719,
+    "documentos_topicos_total": 6597,
+    "parrafos_total": 209319,
+    "parrafos_mencion": 9023,
+    "documentos_validos": 2844,
+    "documentos_excluidos_periodo": 2037,
+    "rango_fechas_entradas": {
+      "desde": "1997-08-03",
+      "hasta": "2026-11-10"
+    },
+    "cobertura_topic_model": {
+      "documentos_validos": 2844,
+      "documentos_con_topicos": 2828,
+      "documentos_sin_topicos": 16
+    }
+  }
+}

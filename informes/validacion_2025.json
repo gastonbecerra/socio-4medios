@@ -1,0 +1,90 @@
+{
+  "edition_year": 2025,
+  "period_from": "2025-01-01",
+  "period_to": "2025-12-31",
+  "cutoff_date": "2026-12-04",
+  "topic_model": "sin_parrafos_mencion",
+  "source_inputs": ["data/entradas.csv", "data/parrafos.csv", "data/parrafos_filtrados.csv", "data/documentos_sociologia.csv", "data/modelos/sin_parrafos_mencion/documentos_topicos.csv", "data/modelos/sin_parrafos_mencion/topicos.csv", "data/modelos/sin_parrafos_mencion/topicos_labels.csv"],
+  "validation_script": "src/01_validar_fuente.R",
+  "quality": {
+    "entradas_total": 11696,
+    "entradas_periodo": 3701,
+    "entradas_periodo_por_tipo": [
+      {
+        "valor": "noticia",
+        "cantidad": 3046
+      },
+      {
+        "valor": "tag",
+        "cantidad": 485
+      },
+      {
+        "valor": "autor",
+        "cantidad": 77
+      },
+      {
+        "valor": "tema",
+        "cantidad": 69
+      },
+      {
+        "valor": "perfil",
+        "cantidad": 12
+      },
+      {
+        "valor": "seccion",
+        "cantidad": 11
+      },
+      {
+        "valor": "sitemap",
+        "cantidad": 1
+      }
+    ],
+    "entradas_periodo_por_status": [
+      {
+        "valor": "ok",
+        "cantidad": 2912
+      },
+      {
+        "valor": null,
+        "cantidad": 655
+      },
+      {
+        "valor": "texto_corto",
+        "cantidad": 98
+      },
+      {
+        "valor": "texto_muy_corto",
+        "cantidad": 22
+      },
+      {
+        "valor": "error_descarga",
+        "cantidad": 9
+      },
+      {
+        "valor": "sin_texto",
+        "cantidad": 5
+      }
+    ],
+    "entradas_periodo_con_texto": 3032,
+    "entradas_periodo_status_ok": 2912,
+    "entradas_periodo_tipo_noticia": 3046,
+    "entradas_periodo_con_mencion": 2129,
+    "entradas_periodo_duplicadas": 0,
+    "documentos_mencion_fuera_indice": 0,
+    "documentos_sociologia_total": 6719,
+    "documentos_topicos_total": 6597,
+    "parrafos_total": 209319,
+    "parrafos_mencion": 9023,
+    "documentos_validos": 2110,
+    "documentos_excluidos_periodo": 1591,
+    "rango_fechas_entradas": {
+      "desde": "1997-08-03",
+      "hasta": "2026-11-10"
+    },
+    "cobertura_topic_model": {
+      "documentos_validos": 2110,
+      "documentos_con_topicos": 2100,
+      "documentos_sin_topicos": 10
+    }
+  }
+}

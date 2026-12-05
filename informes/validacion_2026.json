@@ -1,0 +1,86 @@
+{
+  "edition_year": 2026,
+  "period_from": "2026-01-01",
+  "period_to": "2026-11-10",
+  "cutoff_date": "2026-12-04",
+  "topic_model": "sin_parrafos_mencion",
+  "source_inputs": ["data/entradas.csv", "data/parrafos.csv", "data/parrafos_filtrados.csv", "data/documentos_sociologia.csv", "data/modelos/sin_parrafos_mencion/documentos_topicos.csv", "data/modelos/sin_parrafos_mencion/topicos.csv", "data/modelos/sin_parrafos_mencion/topicos_labels.csv"],
+  "validation_script": "src/01_validar_fuente.R",
+  "quality": {
+    "entradas_total": 11696,
+    "entradas_periodo": 4881,
+    "entradas_periodo_por_tipo": [
+      {
+        "valor": "noticia",
+        "cantidad": 4312
+      },
+      {
+        "valor": "tag",
+        "cantidad": 408
+      },
+      {
+        "valor": "autor",
+        "cantidad": 94
+      },
+      {
+        "valor": "tema",
+        "cantidad": 55
+      },
+      {
+        "valor": "perfil",
+        "cantidad": 10
+      },
+      {
+        "valor": "seccion",
+        "cantidad": 2
+      }
+    ],
+    "entradas_periodo_por_status": [
+      {
+        "valor": "ok",
+        "cantidad": 4060
+      },
+      {
+        "valor": null,
+        "cantidad": 569
+      },
+      {
+        "valor": "texto_corto",
+        "cantidad": 149
+      },
+      {
+        "valor": "sin_texto",
+        "cantidad": 50
+      },
+      {
+        "valor": "texto_muy_corto",
+        "cantidad": 44
+      },
+      {
+        "valor": "error_descarga",
+        "cantidad": 9
+      }
+    ],
+    "entradas_periodo_con_texto": 4253,
+    "entradas_periodo_status_ok": 4060,
+    "entradas_periodo_tipo_noticia": 4312,
+    "entradas_periodo_con_mencion": 2872,
+    "entradas_periodo_duplicadas": 0,
+    "documentos_mencion_fuera_indice": 0,
+    "documentos_sociologia_total": 6719,
+    "documentos_topicos_total": 6597,
+    "parrafos_total": 209319,
+    "parrafos_mencion": 9023,
+    "documentos_validos": 2844,
+    "documentos_excluidos_periodo": 2037,
+    "rango_fechas_entradas": {
+      "desde": "1997-08-03",
+      "hasta": "2026-11-10"
+    },
+    "cobertura_topic_model": {
+      "documentos_validos": 2844,
+      "documentos_con_topicos": 2828,
+      "documentos_sin_topicos": 16
+    }
+  }
+}
