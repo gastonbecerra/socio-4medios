@@ -16,7 +16,6 @@ fuera de alcance.
 - `docs/METODOLOGIA.md`: alcance, datos, filtros y pipeline.
 - `docs/VISUALIZACIONES.md`: interfaz y reglas de presentación.
 - `docs/LLM.md`: estado experimental de la anotación.
-- `BACKLOG.md`: decisiones pendientes y próximos pasos.
 
 Los prompts versionados se conservan en `docs/prompts/`.
 
