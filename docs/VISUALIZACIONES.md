@@ -15,7 +15,7 @@ app/
 El JSON agregado que consumirá la interfaz se guardará en:
 
 ```text
-data/app/wrapped_data.json
+data/app/app_data.json
 ```
 
 La interfaz no leerá el CSV directamente. Los scripts R prepararán los
@@ -32,7 +32,7 @@ agregados y la aplicación solo presentará esos datos.
 - identificar como provisionales los resultados LLM;
 - no mostrar datos sintéticos como si fueran resultados.
 
-## Pantallas previstas
+## Pantallas iniciales
 
 ### 1. Apertura
 
@@ -58,27 +58,12 @@ Fuente:
 data/analisis/metricas_basicas.json
 ```
 
-### 3. Distribución temporal
+La primera versión implementa cuatro pantallas: apertura, corpus en cifras,
+menciones específicas y presencia temporal.
 
-Noticias por mes y año, con posibilidad de mostrar:
+La composición por medio se integra en la pantalla del corpus.
 
-- volumen mensual;
-- palabras mensuales;
-- párrafos mensuales.
-
-### 4. Los cuatro medios
-
-Noticias y proporción por:
-
-- Infobae;
-- Perfil;
-- La Nación;
-- Clarín.
-
-Debe aclararse que la proporción describe la composición del corpus, no la
-importancia de cada medio.
-
-### 5. ¿Cómo aparece la sociología?
+### 3. Sociólogo es la forma más representada
 
 Comparación de:
 
@@ -98,6 +83,24 @@ Fuente:
 ```text
 data/analisis/menciones.json
 ```
+
+### 4. Una presencia estable en los medios
+
+Heatmap mensual con:
+
+- años en filas;
+- meses en columnas;
+- cantidad de noticias por celda;
+- intensidad relativa dentro del período.
+
+Fuente:
+
+```text
+data/analisis/metricas_basicas.json
+```
+
+La composición por medio describe la estructura del corpus, no la importancia
+objetiva de cada medio.
 
 ## Capas futuras
 
@@ -122,7 +125,7 @@ data/raw/corpus_4medios_2024-2026.csv
    script de preparación de la app
               │
               ▼
-      data/app/wrapped_data.json
+      data/app/app_data.json
               │
               ▼
           app/index.html

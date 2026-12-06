@@ -144,6 +144,13 @@ por_medio <- menciones_largo %>%
 resultado <- list(
   corpus = "corpus_4medios_2024-2026",
   criterios = criterios %>% select(criterio, etiqueta, patron),
+  totales = list(
+    noticias = nrow(documentos),
+    apariciones = sum(menciones_largo$apariciones),
+    noticias_con_aparicion = n_distinct(
+      menciones_largo$id_url[menciones_largo$noticia_con_aparicion]
+    )
+  ),
   por_criterio = por_criterio,
   por_mes = por_mes,
   por_medio = por_medio

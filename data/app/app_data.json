@@ -1,0 +1,2047 @@
+{
+  "version": 1,
+  "corpus": "corpus_4medios_2024-2026",
+  "periodo": {
+    "desde": "2024-11-01",
+    "hasta": "2026-10-31"
+  },
+  "metricas": {
+    "corpus": "corpus_4medios_2024-2026",
+    "periodo": {
+      "desde": "2024-11-01",
+      "hasta": "2026-10-31"
+    },
+    "totales": {
+      "noticias": 4145,
+      "medios": 4,
+      "palabras": 5081764,
+      "palabras_promedio": 1225.9986,
+      "palabras_mediana": 883,
+      "parrafos": 91095,
+      "parrafos_promedio": 21.9771,
+      "parrafos_mediana": 17,
+      "caracteres": 31412302
+    },
+    "por_anio": [
+      {
+        "anio": "2024",
+        "noticias": 336,
+        "proporcion": 8.11
+      },
+      {
+        "anio": "2025",
+        "noticias": 1833,
+        "proporcion": 44.22
+      },
+      {
+        "anio": "2026",
+        "noticias": 1976,
+        "proporcion": 47.67
+      }
+    ],
+    "por_mes": [
+      {
+        "mes": "2024-11",
+        "noticias": 187,
+        "proporcion": 4.51
+      },
+      {
+        "mes": "2024-12",
+        "noticias": 149,
+        "proporcion": 3.59
+      },
+      {
+        "mes": "2025-01",
+        "noticias": 93,
+        "proporcion": 2.24
+      },
+      {
+        "mes": "2025-02",
+        "noticias": 177,
+        "proporcion": 4.27
+      },
+      {
+        "mes": "2025-03",
+        "noticias": 48,
+        "proporcion": 1.16
+      },
+      {
+        "mes": "2025-04",
+        "noticias": 184,
+        "proporcion": 4.44
+      },
+      {
+        "mes": "2025-05",
+        "noticias": 228,
+        "proporcion": 5.5
+      },
+      {
+        "mes": "2025-06",
+        "noticias": 162,
+        "proporcion": 3.91
+      },
+      {
+        "mes": "2025-07",
+        "noticias": 142,
+        "proporcion": 3.43
+      },
+      {
+        "mes": "2025-08",
+        "noticias": 144,
+        "proporcion": 3.47
+      },
+      {
+        "mes": "2025-09",
+        "noticias": 187,
+        "proporcion": 4.51
+      },
+      {
+        "mes": "2025-10",
+        "noticias": 192,
+        "proporcion": 4.63
+      },
+      {
+        "mes": "2025-11",
+        "noticias": 125,
+        "proporcion": 3.02
+      },
+      {
+        "mes": "2025-12",
+        "noticias": 151,
+        "proporcion": 3.64
+      },
+      {
+        "mes": "2026-01",
+        "noticias": 99,
+        "proporcion": 2.39
+      },
+      {
+        "mes": "2026-02",
+        "noticias": 145,
+        "proporcion": 3.5
+      },
+      {
+        "mes": "2026-03",
+        "noticias": 152,
+        "proporcion": 3.67
+      },
+      {
+        "mes": "2026-04",
+        "noticias": 230,
+        "proporcion": 5.55
+      },
+      {
+        "mes": "2026-05",
+        "noticias": 221,
+        "proporcion": 5.33
+      },
+      {
+        "mes": "2026-06",
+        "noticias": 221,
+        "proporcion": 5.33
+      },
+      {
+        "mes": "2026-07",
+        "noticias": 233,
+        "proporcion": 5.62
+      },
+      {
+        "mes": "2026-08",
+        "noticias": 228,
+        "proporcion": 5.5
+      },
+      {
+        "mes": "2026-09",
+        "noticias": 220,
+        "proporcion": 5.31
+      },
+      {
+        "mes": "2026-10",
+        "noticias": 227,
+        "proporcion": 5.48
+      }
+    ],
+    "por_medio": [
+      {
+        "fuente": "infobae.com",
+        "noticias": 1702,
+        "palabras": 1660952,
+        "parrafos": 32845,
+        "palabras_promedio": 975.8825,
+        "parrafos_promedio": 19.2979,
+        "proporcion": 41.06
+      },
+      {
+        "fuente": "lanacion.com.ar",
+        "noticias": 941,
+        "palabras": 1339260,
+        "parrafos": 22050,
+        "palabras_promedio": 1423.2306,
+        "parrafos_promedio": 23.4325,
+        "proporcion": 22.7
+      },
+      {
+        "fuente": "perfil.com",
+        "noticias": 856,
+        "palabras": 1284708,
+        "parrafos": 19442,
+        "palabras_promedio": 1500.8271,
+        "parrafos_promedio": 22.7126,
+        "proporcion": 20.65
+      },
+      {
+        "fuente": "clarin.com",
+        "noticias": 646,
+        "palabras": 796844,
+        "parrafos": 16758,
+        "palabras_promedio": 1233.5046,
+        "parrafos_promedio": 25.9412,
+        "proporcion": 15.59
+      }
+    ],
+    "por_mes_medio": [
+      {
+        "mes": "2024-11",
+        "fuente": "clarin.com",
+        "noticias": 24,
+        "proporcion": 12.83
+      },
+      {
+        "mes": "2024-11",
+        "fuente": "infobae.com",
+        "noticias": 90,
+        "proporcion": 48.13
+      },
+      {
+        "mes": "2024-11",
+        "fuente": "lanacion.com.ar",
+        "noticias": 40,
+        "proporcion": 21.39
+      },
+      {
+        "mes": "2024-11",
+        "fuente": "perfil.com",
+        "noticias": 33,
+        "proporcion": 17.65
+      },
+      {
+        "mes": "2024-12",
+        "fuente": "clarin.com",
+        "noticias": 20,
+        "proporcion": 13.42
+      },
+      {
+        "mes": "2024-12",
+        "fuente": "infobae.com",
+        "noticias": 61,
+        "proporcion": 40.94
+      },
+      {
+        "mes": "2024-12",
+        "fuente": "lanacion.com.ar",
+        "noticias": 38,
+        "proporcion": 25.5
+      },
+      {
+        "mes": "2024-12",
+        "fuente": "perfil.com",
+        "noticias": 30,
+        "proporcion": 20.13
+      },
+      {
+        "mes": "2025-01",
+        "fuente": "clarin.com",
+        "noticias": 13,
+        "proporcion": 13.98
+      },
+      {
+        "mes": "2025-01",
+        "fuente": "infobae.com",
+        "noticias": 40,
+        "proporcion": 43.01
+      },
+      {
+        "mes": "2025-01",
+        "fuente": "lanacion.com.ar",
+        "noticias": 23,
+        "proporcion": 24.73
+      },
+      {
+        "mes": "2025-01",
+        "fuente": "perfil.com",
+        "noticias": 17,
+        "proporcion": 18.28
+      },
+      {
+        "mes": "2025-02",
+        "fuente": "clarin.com",
+        "noticias": 24,
+        "proporcion": 13.56
+      },
+      {
+        "mes": "2025-02",
+        "fuente": "infobae.com",
+        "noticias": 87,
+        "proporcion": 49.15
+      },
+      {
+        "mes": "2025-02",
+        "fuente": "lanacion.com.ar",
+        "noticias": 45,
+        "proporcion": 25.42
+      },
+      {
+        "mes": "2025-02",
+        "fuente": "perfil.com",
+        "noticias": 21,
+        "proporcion": 11.86
+      },
+      {
+        "mes": "2025-03",
+        "fuente": "clarin.com",
+        "noticias": 7,
+        "proporcion": 14.58
+      },
+      {
+        "mes": "2025-03",
+        "fuente": "infobae.com",
+        "noticias": 21,
+        "proporcion": 43.75
+      },
+      {
+        "mes": "2025-03",
+        "fuente": "lanacion.com.ar",
+        "noticias": 12,
+        "proporcion": 25
+      },
+      {
+        "mes": "2025-03",
+        "fuente": "perfil.com",
+        "noticias": 8,
+        "proporcion": 16.67
+      },
+      {
+        "mes": "2025-04",
+        "fuente": "clarin.com",
+        "noticias": 30,
+        "proporcion": 16.3
+      },
+      {
+        "mes": "2025-04",
+        "fuente": "infobae.com",
+        "noticias": 84,
+        "proporcion": 45.65
+      },
+      {
+        "mes": "2025-04",
+        "fuente": "lanacion.com.ar",
+        "noticias": 35,
+        "proporcion": 19.02
+      },
+      {
+        "mes": "2025-04",
+        "fuente": "perfil.com",
+        "noticias": 35,
+        "proporcion": 19.02
+      },
+      {
+        "mes": "2025-05",
+        "fuente": "clarin.com",
+        "noticias": 33,
+        "proporcion": 14.47
+      },
+      {
+        "mes": "2025-05",
+        "fuente": "infobae.com",
+        "noticias": 113,
+        "proporcion": 49.56
+      },
+      {
+        "mes": "2025-05",
+        "fuente": "lanacion.com.ar",
+        "noticias": 55,
+        "proporcion": 24.12
+      },
+      {
+        "mes": "2025-05",
+        "fuente": "perfil.com",
+        "noticias": 27,
+        "proporcion": 11.84
+      },
+      {
+        "mes": "2025-06",
+        "fuente": "clarin.com",
+        "noticias": 26,
+        "proporcion": 16.05
+      },
+      {
+        "mes": "2025-06",
+        "fuente": "infobae.com",
+        "noticias": 66,
+        "proporcion": 40.74
+      },
+      {
+        "mes": "2025-06",
+        "fuente": "lanacion.com.ar",
+        "noticias": 50,
+        "proporcion": 30.86
+      },
+      {
+        "mes": "2025-06",
+        "fuente": "perfil.com",
+        "noticias": 20,
+        "proporcion": 12.35
+      },
+      {
+        "mes": "2025-07",
+        "fuente": "clarin.com",
+        "noticias": 22,
+        "proporcion": 15.49
+      },
+      {
+        "mes": "2025-07",
+        "fuente": "infobae.com",
+        "noticias": 49,
+        "proporcion": 34.51
+      },
+      {
+        "mes": "2025-07",
+        "fuente": "lanacion.com.ar",
+        "noticias": 41,
+        "proporcion": 28.87
+      },
+      {
+        "mes": "2025-07",
+        "fuente": "perfil.com",
+        "noticias": 30,
+        "proporcion": 21.13
+      },
+      {
+        "mes": "2025-08",
+        "fuente": "clarin.com",
+        "noticias": 24,
+        "proporcion": 16.67
+      },
+      {
+        "mes": "2025-08",
+        "fuente": "infobae.com",
+        "noticias": 53,
+        "proporcion": 36.81
+      },
+      {
+        "mes": "2025-08",
+        "fuente": "lanacion.com.ar",
+        "noticias": 48,
+        "proporcion": 33.33
+      },
+      {
+        "mes": "2025-08",
+        "fuente": "perfil.com",
+        "noticias": 19,
+        "proporcion": 13.19
+      },
+      {
+        "mes": "2025-09",
+        "fuente": "clarin.com",
+        "noticias": 22,
+        "proporcion": 11.76
+      },
+      {
+        "mes": "2025-09",
+        "fuente": "infobae.com",
+        "noticias": 73,
+        "proporcion": 39.04
+      },
+      {
+        "mes": "2025-09",
+        "fuente": "lanacion.com.ar",
+        "noticias": 46,
+        "proporcion": 24.6
+      },
+      {
+        "mes": "2025-09",
+        "fuente": "perfil.com",
+        "noticias": 46,
+        "proporcion": 24.6
+      },
+      {
+        "mes": "2025-10",
+        "fuente": "clarin.com",
+        "noticias": 21,
+        "proporcion": 10.94
+      },
+      {
+        "mes": "2025-10",
+        "fuente": "infobae.com",
+        "noticias": 76,
+        "proporcion": 39.58
+      },
+      {
+        "mes": "2025-10",
+        "fuente": "lanacion.com.ar",
+        "noticias": 53,
+        "proporcion": 27.6
+      },
+      {
+        "mes": "2025-10",
+        "fuente": "perfil.com",
+        "noticias": 42,
+        "proporcion": 21.88
+      },
+      {
+        "mes": "2025-11",
+        "fuente": "clarin.com",
+        "noticias": 21,
+        "proporcion": 16.8
+      },
+      {
+        "mes": "2025-11",
+        "fuente": "infobae.com",
+        "noticias": 37,
+        "proporcion": 29.6
+      },
+      {
+        "mes": "2025-11",
+        "fuente": "lanacion.com.ar",
+        "noticias": 36,
+        "proporcion": 28.8
+      },
+      {
+        "mes": "2025-11",
+        "fuente": "perfil.com",
+        "noticias": 31,
+        "proporcion": 24.8
+      },
+      {
+        "mes": "2025-12",
+        "fuente": "clarin.com",
+        "noticias": 21,
+        "proporcion": 13.91
+      },
+      {
+        "mes": "2025-12",
+        "fuente": "infobae.com",
+        "noticias": 48,
+        "proporcion": 31.79
+      },
+      {
+        "mes": "2025-12",
+        "fuente": "lanacion.com.ar",
+        "noticias": 45,
+        "proporcion": 29.8
+      },
+      {
+        "mes": "2025-12",
+        "fuente": "perfil.com",
+        "noticias": 37,
+        "proporcion": 24.5
+      },
+      {
+        "mes": "2026-01",
+        "fuente": "clarin.com",
+        "noticias": 14,
+        "proporcion": 14.14
+      },
+      {
+        "mes": "2026-01",
+        "fuente": "infobae.com",
+        "noticias": 44,
+        "proporcion": 44.44
+      },
+      {
+        "mes": "2026-01",
+        "fuente": "lanacion.com.ar",
+        "noticias": 21,
+        "proporcion": 21.21
+      },
+      {
+        "mes": "2026-01",
+        "fuente": "perfil.com",
+        "noticias": 20,
+        "proporcion": 20.2
+      },
+      {
+        "mes": "2026-02",
+        "fuente": "clarin.com",
+        "noticias": 21,
+        "proporcion": 14.48
+      },
+      {
+        "mes": "2026-02",
+        "fuente": "infobae.com",
+        "noticias": 51,
+        "proporcion": 35.17
+      },
+      {
+        "mes": "2026-02",
+        "fuente": "lanacion.com.ar",
+        "noticias": 41,
+        "proporcion": 28.28
+      },
+      {
+        "mes": "2026-02",
+        "fuente": "perfil.com",
+        "noticias": 32,
+        "proporcion": 22.07
+      },
+      {
+        "mes": "2026-03",
+        "fuente": "clarin.com",
+        "noticias": 25,
+        "proporcion": 16.45
+      },
+      {
+        "mes": "2026-03",
+        "fuente": "infobae.com",
+        "noticias": 49,
+        "proporcion": 32.24
+      },
+      {
+        "mes": "2026-03",
+        "fuente": "lanacion.com.ar",
+        "noticias": 28,
+        "proporcion": 18.42
+      },
+      {
+        "mes": "2026-03",
+        "fuente": "perfil.com",
+        "noticias": 50,
+        "proporcion": 32.89
+      },
+      {
+        "mes": "2026-04",
+        "fuente": "clarin.com",
+        "noticias": 38,
+        "proporcion": 16.52
+      },
+      {
+        "mes": "2026-04",
+        "fuente": "infobae.com",
+        "noticias": 110,
+        "proporcion": 47.83
+      },
+      {
+        "mes": "2026-04",
+        "fuente": "lanacion.com.ar",
+        "noticias": 32,
+        "proporcion": 13.91
+      },
+      {
+        "mes": "2026-04",
+        "fuente": "perfil.com",
+        "noticias": 50,
+        "proporcion": 21.74
+      },
+      {
+        "mes": "2026-05",
+        "fuente": "clarin.com",
+        "noticias": 35,
+        "proporcion": 15.84
+      },
+      {
+        "mes": "2026-05",
+        "fuente": "infobae.com",
+        "noticias": 103,
+        "proporcion": 46.61
+      },
+      {
+        "mes": "2026-05",
+        "fuente": "lanacion.com.ar",
+        "noticias": 37,
+        "proporcion": 16.74
+      },
+      {
+        "mes": "2026-05",
+        "fuente": "perfil.com",
+        "noticias": 46,
+        "proporcion": 20.81
+      },
+      {
+        "mes": "2026-06",
+        "fuente": "clarin.com",
+        "noticias": 41,
+        "proporcion": 18.55
+      },
+      {
+        "mes": "2026-06",
+        "fuente": "infobae.com",
+        "noticias": 83,
+        "proporcion": 37.56
+      },
+      {
+        "mes": "2026-06",
+        "fuente": "lanacion.com.ar",
+        "noticias": 47,
+        "proporcion": 21.27
+      },
+      {
+        "mes": "2026-06",
+        "fuente": "perfil.com",
+        "noticias": 50,
+        "proporcion": 22.62
+      },
+      {
+        "mes": "2026-07",
+        "fuente": "clarin.com",
+        "noticias": 30,
+        "proporcion": 12.88
+      },
+      {
+        "mes": "2026-07",
+        "fuente": "infobae.com",
+        "noticias": 100,
+        "proporcion": 42.92
+      },
+      {
+        "mes": "2026-07",
+        "fuente": "lanacion.com.ar",
+        "noticias": 51,
+        "proporcion": 21.89
+      },
+      {
+        "mes": "2026-07",
+        "fuente": "perfil.com",
+        "noticias": 52,
+        "proporcion": 22.32
+      },
+      {
+        "mes": "2026-08",
+        "fuente": "clarin.com",
+        "noticias": 40,
+        "proporcion": 17.54
+      },
+      {
+        "mes": "2026-08",
+        "fuente": "infobae.com",
+        "noticias": 95,
+        "proporcion": 41.67
+      },
+      {
+        "mes": "2026-08",
+        "fuente": "lanacion.com.ar",
+        "noticias": 44,
+        "proporcion": 19.3
+      },
+      {
+        "mes": "2026-08",
+        "fuente": "perfil.com",
+        "noticias": 49,
+        "proporcion": 21.49
+      },
+      {
+        "mes": "2026-09",
+        "fuente": "clarin.com",
+        "noticias": 54,
+        "proporcion": 24.55
+      },
+      {
+        "mes": "2026-09",
+        "fuente": "infobae.com",
+        "noticias": 78,
+        "proporcion": 35.45
+      },
+      {
+        "mes": "2026-09",
+        "fuente": "lanacion.com.ar",
+        "noticias": 40,
+        "proporcion": 18.18
+      },
+      {
+        "mes": "2026-09",
+        "fuente": "perfil.com",
+        "noticias": 48,
+        "proporcion": 21.82
+      },
+      {
+        "mes": "2026-10",
+        "fuente": "clarin.com",
+        "noticias": 40,
+        "proporcion": 17.62
+      },
+      {
+        "mes": "2026-10",
+        "fuente": "infobae.com",
+        "noticias": 91,
+        "proporcion": 40.09
+      },
+      {
+        "mes": "2026-10",
+        "fuente": "lanacion.com.ar",
+        "noticias": 33,
+        "proporcion": 14.54
+      },
+      {
+        "mes": "2026-10",
+        "fuente": "perfil.com",
+        "noticias": 63,
+        "proporcion": 27.75
+      }
+    ],
+    "por_mes_texto": [
+      {
+        "mes": "2024-11",
+        "noticias": 187,
+        "palabras": 218576,
+        "palabras_promedio": 1168.8556,
+        "parrafos": 3720,
+        "parrafos_promedio": 19.893
+      },
+      {
+        "mes": "2024-12",
+        "noticias": 149,
+        "palabras": 217627,
+        "palabras_promedio": 1460.5839,
+        "parrafos": 4074,
+        "parrafos_promedio": 27.3423
+      },
+      {
+        "mes": "2025-01",
+        "noticias": 93,
+        "palabras": 115986,
+        "palabras_promedio": 1247.1613,
+        "parrafos": 2010,
+        "parrafos_promedio": 21.6129
+      },
+      {
+        "mes": "2025-02",
+        "noticias": 177,
+        "palabras": 200991,
+        "palabras_promedio": 1135.5424,
+        "parrafos": 3739,
+        "parrafos_promedio": 21.1243
+      },
+      {
+        "mes": "2025-03",
+        "noticias": 48,
+        "palabras": 56179,
+        "palabras_promedio": 1170.3958,
+        "parrafos": 891,
+        "parrafos_promedio": 18.5625
+      },
+      {
+        "mes": "2025-04",
+        "noticias": 184,
+        "palabras": 211046,
+        "palabras_promedio": 1146.9891,
+        "parrafos": 3908,
+        "parrafos_promedio": 21.2391
+      },
+      {
+        "mes": "2025-05",
+        "noticias": 228,
+        "palabras": 247268,
+        "palabras_promedio": 1084.5088,
+        "parrafos": 4615,
+        "parrafos_promedio": 20.2412
+      },
+      {
+        "mes": "2025-06",
+        "noticias": 162,
+        "palabras": 164110,
+        "palabras_promedio": 1013.0247,
+        "parrafos": 2997,
+        "parrafos_promedio": 18.5
+      },
+      {
+        "mes": "2025-07",
+        "noticias": 142,
+        "palabras": 172785,
+        "palabras_promedio": 1216.7958,
+        "parrafos": 3027,
+        "parrafos_promedio": 21.3169
+      },
+      {
+        "mes": "2025-08",
+        "noticias": 144,
+        "palabras": 184198,
+        "palabras_promedio": 1279.1528,
+        "parrafos": 3313,
+        "parrafos_promedio": 23.0069
+      },
+      {
+        "mes": "2025-09",
+        "noticias": 187,
+        "palabras": 221954,
+        "palabras_promedio": 1186.9198,
+        "parrafos": 4090,
+        "parrafos_promedio": 21.8717
+      },
+      {
+        "mes": "2025-10",
+        "noticias": 192,
+        "palabras": 237232,
+        "palabras_promedio": 1235.5833,
+        "parrafos": 4249,
+        "parrafos_promedio": 22.1302
+      },
+      {
+        "mes": "2025-11",
+        "noticias": 125,
+        "palabras": 172201,
+        "palabras_promedio": 1377.608,
+        "parrafos": 2674,
+        "parrafos_promedio": 21.392
+      },
+      {
+        "mes": "2025-12",
+        "noticias": 151,
+        "palabras": 206248,
+        "palabras_promedio": 1365.8808,
+        "parrafos": 3540,
+        "parrafos_promedio": 23.4437
+      },
+      {
+        "mes": "2026-01",
+        "noticias": 99,
+        "palabras": 117571,
+        "palabras_promedio": 1187.5859,
+        "parrafos": 2129,
+        "parrafos_promedio": 21.5051
+      },
+      {
+        "mes": "2026-02",
+        "noticias": 145,
+        "palabras": 181727,
+        "palabras_promedio": 1253.2897,
+        "parrafos": 3227,
+        "parrafos_promedio": 22.2552
+      },
+      {
+        "mes": "2026-03",
+        "noticias": 152,
+        "palabras": 178011,
+        "palabras_promedio": 1171.125,
+        "parrafos": 3130,
+        "parrafos_promedio": 20.5921
+      },
+      {
+        "mes": "2026-04",
+        "noticias": 230,
+        "palabras": 251694,
+        "palabras_promedio": 1094.3217,
+        "parrafos": 5004,
+        "parrafos_promedio": 21.7565
+      },
+      {
+        "mes": "2026-05",
+        "noticias": 221,
+        "palabras": 250538,
+        "palabras_promedio": 1133.6561,
+        "parrafos": 4340,
+        "parrafos_promedio": 19.638
+      },
+      {
+        "mes": "2026-06",
+        "noticias": 221,
+        "palabras": 306257,
+        "palabras_promedio": 1385.7783,
+        "parrafos": 5584,
+        "parrafos_promedio": 25.267
+      },
+      {
+        "mes": "2026-07",
+        "noticias": 233,
+        "palabras": 298218,
+        "palabras_promedio": 1279.9056,
+        "parrafos": 5443,
+        "parrafos_promedio": 23.3605
+      },
+      {
+        "mes": "2026-08",
+        "noticias": 228,
+        "palabras": 291034,
+        "palabras_promedio": 1276.4649,
+        "parrafos": 5266,
+        "parrafos_promedio": 23.0965
+      },
+      {
+        "mes": "2026-09",
+        "noticias": 220,
+        "palabras": 286630,
+        "palabras_promedio": 1302.8636,
+        "parrafos": 4678,
+        "parrafos_promedio": 21.2636
+      },
+      {
+        "mes": "2026-10",
+        "noticias": 227,
+        "palabras": 293683,
+        "palabras_promedio": 1293.7577,
+        "parrafos": 5447,
+        "parrafos_promedio": 23.9956
+      }
+    ]
+  },
+  "menciones": {
+    "corpus": "corpus_4medios_2024-2026",
+    "criterios": [
+      {
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "patron": "\\bsociolog(?:ía|ia)s?\\b"
+      },
+      {
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "patron": "\\bsoci[oó]logos?\\b"
+      },
+      {
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "patron": "\\bsoci[oó]logas?\\b"
+      },
+      {
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "patron": "\\bsociol[oó]gic[oa]s?\\b"
+      }
+    ],
+    "totales": {
+      "noticias": 4145,
+      "apariciones": 5898,
+      "noticias_con_aparicion": 4145
+    },
+    "por_criterio": [
+      {
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 1918,
+        "apariciones": 2440,
+        "porcentaje_noticias": 46.27
+      },
+      {
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 1772,
+        "apariciones": 2224,
+        "porcentaje_noticias": 42.75
+      },
+      {
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 813,
+        "apariciones": 979,
+        "porcentaje_noticias": 19.61
+      },
+      {
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 204,
+        "apariciones": 255,
+        "porcentaje_noticias": 4.92
+      }
+    ],
+    "por_mes": [
+      {
+        "mes": "2024-11",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 92,
+        "apariciones": 108,
+        "noticias_mes": 187,
+        "porcentaje_noticias": 49.2
+      },
+      {
+        "mes": "2024-11",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 84,
+        "apariciones": 95,
+        "noticias_mes": 187,
+        "porcentaje_noticias": 44.92
+      },
+      {
+        "mes": "2024-11",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 22,
+        "apariciones": 29,
+        "noticias_mes": 187,
+        "porcentaje_noticias": 11.76
+      },
+      {
+        "mes": "2024-11",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 12,
+        "apariciones": 20,
+        "noticias_mes": 187,
+        "porcentaje_noticias": 6.42
+      },
+      {
+        "mes": "2024-12",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 75,
+        "apariciones": 89,
+        "noticias_mes": 149,
+        "porcentaje_noticias": 50.34
+      },
+      {
+        "mes": "2024-12",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 62,
+        "apariciones": 75,
+        "noticias_mes": 149,
+        "porcentaje_noticias": 41.61
+      },
+      {
+        "mes": "2024-12",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 24,
+        "apariciones": 29,
+        "noticias_mes": 149,
+        "porcentaje_noticias": 16.11
+      },
+      {
+        "mes": "2024-12",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 6,
+        "apariciones": 8,
+        "noticias_mes": 149,
+        "porcentaje_noticias": 4.03
+      },
+      {
+        "mes": "2025-01",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 47,
+        "apariciones": 55,
+        "noticias_mes": 93,
+        "porcentaje_noticias": 50.54
+      },
+      {
+        "mes": "2025-01",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 37,
+        "apariciones": 43,
+        "noticias_mes": 93,
+        "porcentaje_noticias": 39.78
+      },
+      {
+        "mes": "2025-01",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 15,
+        "apariciones": 16,
+        "noticias_mes": 93,
+        "porcentaje_noticias": 16.13
+      },
+      {
+        "mes": "2025-01",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 7,
+        "apariciones": 8,
+        "noticias_mes": 93,
+        "porcentaje_noticias": 7.53
+      },
+      {
+        "mes": "2025-02",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 85,
+        "apariciones": 119,
+        "noticias_mes": 177,
+        "porcentaje_noticias": 48.02
+      },
+      {
+        "mes": "2025-02",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 68,
+        "apariciones": 84,
+        "noticias_mes": 177,
+        "porcentaje_noticias": 38.42
+      },
+      {
+        "mes": "2025-02",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 37,
+        "apariciones": 40,
+        "noticias_mes": 177,
+        "porcentaje_noticias": 20.9
+      },
+      {
+        "mes": "2025-02",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 7,
+        "apariciones": 7,
+        "noticias_mes": 177,
+        "porcentaje_noticias": 3.95
+      },
+      {
+        "mes": "2025-03",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 23,
+        "apariciones": 26,
+        "noticias_mes": 48,
+        "porcentaje_noticias": 47.92
+      },
+      {
+        "mes": "2025-03",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 20,
+        "apariciones": 21,
+        "noticias_mes": 48,
+        "porcentaje_noticias": 41.67
+      },
+      {
+        "mes": "2025-03",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 9,
+        "apariciones": 10,
+        "noticias_mes": 48,
+        "porcentaje_noticias": 18.75
+      },
+      {
+        "mes": "2025-03",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 1,
+        "apariciones": 1,
+        "noticias_mes": 48,
+        "porcentaje_noticias": 2.08
+      },
+      {
+        "mes": "2025-04",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 89,
+        "apariciones": 102,
+        "noticias_mes": 184,
+        "porcentaje_noticias": 48.37
+      },
+      {
+        "mes": "2025-04",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 83,
+        "apariciones": 104,
+        "noticias_mes": 184,
+        "porcentaje_noticias": 45.11
+      },
+      {
+        "mes": "2025-04",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 27,
+        "apariciones": 31,
+        "noticias_mes": 184,
+        "porcentaje_noticias": 14.67
+      },
+      {
+        "mes": "2025-04",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 10,
+        "apariciones": 12,
+        "noticias_mes": 184,
+        "porcentaje_noticias": 5.43
+      },
+      {
+        "mes": "2025-05",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 108,
+        "apariciones": 129,
+        "noticias_mes": 228,
+        "porcentaje_noticias": 47.37
+      },
+      {
+        "mes": "2025-05",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 103,
+        "apariciones": 122,
+        "noticias_mes": 228,
+        "porcentaje_noticias": 45.18
+      },
+      {
+        "mes": "2025-05",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 45,
+        "apariciones": 54,
+        "noticias_mes": 228,
+        "porcentaje_noticias": 19.74
+      },
+      {
+        "mes": "2025-05",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 10,
+        "apariciones": 11,
+        "noticias_mes": 228,
+        "porcentaje_noticias": 4.39
+      },
+      {
+        "mes": "2025-06",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 77,
+        "apariciones": 92,
+        "noticias_mes": 162,
+        "porcentaje_noticias": 47.53
+      },
+      {
+        "mes": "2025-06",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 58,
+        "apariciones": 71,
+        "noticias_mes": 162,
+        "porcentaje_noticias": 35.8
+      },
+      {
+        "mes": "2025-06",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 40,
+        "apariciones": 50,
+        "noticias_mes": 162,
+        "porcentaje_noticias": 24.69
+      },
+      {
+        "mes": "2025-06",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 6,
+        "apariciones": 6,
+        "noticias_mes": 162,
+        "porcentaje_noticias": 3.7
+      },
+      {
+        "mes": "2025-07",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 60,
+        "apariciones": 69,
+        "noticias_mes": 142,
+        "porcentaje_noticias": 42.25
+      },
+      {
+        "mes": "2025-07",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 55,
+        "apariciones": 58,
+        "noticias_mes": 142,
+        "porcentaje_noticias": 38.73
+      },
+      {
+        "mes": "2025-07",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 34,
+        "apariciones": 37,
+        "noticias_mes": 142,
+        "porcentaje_noticias": 23.94
+      },
+      {
+        "mes": "2025-07",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 6,
+        "apariciones": 6,
+        "noticias_mes": 142,
+        "porcentaje_noticias": 4.23
+      },
+      {
+        "mes": "2025-08",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 78,
+        "apariciones": 104,
+        "noticias_mes": 144,
+        "porcentaje_noticias": 54.17
+      },
+      {
+        "mes": "2025-08",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 59,
+        "apariciones": 81,
+        "noticias_mes": 144,
+        "porcentaje_noticias": 40.97
+      },
+      {
+        "mes": "2025-08",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 20,
+        "apariciones": 29,
+        "noticias_mes": 144,
+        "porcentaje_noticias": 13.89
+      },
+      {
+        "mes": "2025-08",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 3,
+        "apariciones": 4,
+        "noticias_mes": 144,
+        "porcentaje_noticias": 2.08
+      },
+      {
+        "mes": "2025-09",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 89,
+        "apariciones": 121,
+        "noticias_mes": 187,
+        "porcentaje_noticias": 47.59
+      },
+      {
+        "mes": "2025-09",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 80,
+        "apariciones": 102,
+        "noticias_mes": 187,
+        "porcentaje_noticias": 42.78
+      },
+      {
+        "mes": "2025-09",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 31,
+        "apariciones": 38,
+        "noticias_mes": 187,
+        "porcentaje_noticias": 16.58
+      },
+      {
+        "mes": "2025-09",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 6,
+        "apariciones": 6,
+        "noticias_mes": 187,
+        "porcentaje_noticias": 3.21
+      },
+      {
+        "mes": "2025-10",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 97,
+        "apariciones": 127,
+        "noticias_mes": 192,
+        "porcentaje_noticias": 50.52
+      },
+      {
+        "mes": "2025-10",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 66,
+        "apariciones": 75,
+        "noticias_mes": 192,
+        "porcentaje_noticias": 34.38
+      },
+      {
+        "mes": "2025-10",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 46,
+        "apariciones": 53,
+        "noticias_mes": 192,
+        "porcentaje_noticias": 23.96
+      },
+      {
+        "mes": "2025-10",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 6,
+        "apariciones": 7,
+        "noticias_mes": 192,
+        "porcentaje_noticias": 3.12
+      },
+      {
+        "mes": "2025-11",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 59,
+        "apariciones": 74,
+        "noticias_mes": 125,
+        "porcentaje_noticias": 47.2
+      },
+      {
+        "mes": "2025-11",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 56,
+        "apariciones": 67,
+        "noticias_mes": 125,
+        "porcentaje_noticias": 44.8
+      },
+      {
+        "mes": "2025-11",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 26,
+        "apariciones": 40,
+        "noticias_mes": 125,
+        "porcentaje_noticias": 20.8
+      },
+      {
+        "mes": "2025-11",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 4,
+        "apariciones": 5,
+        "noticias_mes": 125,
+        "porcentaje_noticias": 3.2
+      },
+      {
+        "mes": "2025-12",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 74,
+        "apariciones": 95,
+        "noticias_mes": 151,
+        "porcentaje_noticias": 49.01
+      },
+      {
+        "mes": "2025-12",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 66,
+        "apariciones": 87,
+        "noticias_mes": 151,
+        "porcentaje_noticias": 43.71
+      },
+      {
+        "mes": "2025-12",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 25,
+        "apariciones": 25,
+        "noticias_mes": 151,
+        "porcentaje_noticias": 16.56
+      },
+      {
+        "mes": "2025-12",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 5,
+        "apariciones": 6,
+        "noticias_mes": 151,
+        "porcentaje_noticias": 3.31
+      },
+      {
+        "mes": "2026-01",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 47,
+        "apariciones": 63,
+        "noticias_mes": 99,
+        "porcentaje_noticias": 47.47
+      },
+      {
+        "mes": "2026-01",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 42,
+        "apariciones": 49,
+        "noticias_mes": 99,
+        "porcentaje_noticias": 42.42
+      },
+      {
+        "mes": "2026-01",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 25,
+        "apariciones": 30,
+        "noticias_mes": 99,
+        "porcentaje_noticias": 25.25
+      },
+      {
+        "mes": "2026-01",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 4,
+        "apariciones": 4,
+        "noticias_mes": 99,
+        "porcentaje_noticias": 4.04
+      },
+      {
+        "mes": "2026-02",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 73,
+        "apariciones": 99,
+        "noticias_mes": 145,
+        "porcentaje_noticias": 50.34
+      },
+      {
+        "mes": "2026-02",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 60,
+        "apariciones": 78,
+        "noticias_mes": 145,
+        "porcentaje_noticias": 41.38
+      },
+      {
+        "mes": "2026-02",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 21,
+        "apariciones": 26,
+        "noticias_mes": 145,
+        "porcentaje_noticias": 14.48
+      },
+      {
+        "mes": "2026-02",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 15,
+        "apariciones": 20,
+        "noticias_mes": 145,
+        "porcentaje_noticias": 10.34
+      },
+      {
+        "mes": "2026-03",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 68,
+        "apariciones": 88,
+        "noticias_mes": 152,
+        "porcentaje_noticias": 44.74
+      },
+      {
+        "mes": "2026-03",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 59,
+        "apariciones": 83,
+        "noticias_mes": 152,
+        "porcentaje_noticias": 38.82
+      },
+      {
+        "mes": "2026-03",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 39,
+        "apariciones": 45,
+        "noticias_mes": 152,
+        "porcentaje_noticias": 25.66
+      },
+      {
+        "mes": "2026-03",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 18,
+        "apariciones": 27,
+        "noticias_mes": 152,
+        "porcentaje_noticias": 11.84
+      },
+      {
+        "mes": "2026-04",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 95,
+        "apariciones": 134,
+        "noticias_mes": 230,
+        "porcentaje_noticias": 41.3
+      },
+      {
+        "mes": "2026-04",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 90,
+        "apariciones": 111,
+        "noticias_mes": 230,
+        "porcentaje_noticias": 39.13
+      },
+      {
+        "mes": "2026-04",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 57,
+        "apariciones": 66,
+        "noticias_mes": 230,
+        "porcentaje_noticias": 24.78
+      },
+      {
+        "mes": "2026-04",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 11,
+        "apariciones": 16,
+        "noticias_mes": 230,
+        "porcentaje_noticias": 4.78
+      },
+      {
+        "mes": "2026-05",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 110,
+        "apariciones": 157,
+        "noticias_mes": 221,
+        "porcentaje_noticias": 49.77
+      },
+      {
+        "mes": "2026-05",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 83,
+        "apariciones": 114,
+        "noticias_mes": 221,
+        "porcentaje_noticias": 37.56
+      },
+      {
+        "mes": "2026-05",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 51,
+        "apariciones": 65,
+        "noticias_mes": 221,
+        "porcentaje_noticias": 23.08
+      },
+      {
+        "mes": "2026-05",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 14,
+        "apariciones": 16,
+        "noticias_mes": 221,
+        "porcentaje_noticias": 6.33
+      },
+      {
+        "mes": "2026-06",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 101,
+        "apariciones": 145,
+        "noticias_mes": 221,
+        "porcentaje_noticias": 45.7
+      },
+      {
+        "mes": "2026-06",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 88,
+        "apariciones": 106,
+        "noticias_mes": 221,
+        "porcentaje_noticias": 39.82
+      },
+      {
+        "mes": "2026-06",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 45,
+        "apariciones": 58,
+        "noticias_mes": 221,
+        "porcentaje_noticias": 20.36
+      },
+      {
+        "mes": "2026-06",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 12,
+        "apariciones": 15,
+        "noticias_mes": 221,
+        "porcentaje_noticias": 5.43
+      },
+      {
+        "mes": "2026-07",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 125,
+        "apariciones": 157,
+        "noticias_mes": 233,
+        "porcentaje_noticias": 53.65
+      },
+      {
+        "mes": "2026-07",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 86,
+        "apariciones": 106,
+        "noticias_mes": 233,
+        "porcentaje_noticias": 36.91
+      },
+      {
+        "mes": "2026-07",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 37,
+        "apariciones": 45,
+        "noticias_mes": 233,
+        "porcentaje_noticias": 15.88
+      },
+      {
+        "mes": "2026-07",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 15,
+        "apariciones": 19,
+        "noticias_mes": 233,
+        "porcentaje_noticias": 6.44
+      },
+      {
+        "mes": "2026-08",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 107,
+        "apariciones": 130,
+        "noticias_mes": 228,
+        "porcentaje_noticias": 46.93
+      },
+      {
+        "mes": "2026-08",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 103,
+        "apariciones": 135,
+        "noticias_mes": 228,
+        "porcentaje_noticias": 45.18
+      },
+      {
+        "mes": "2026-08",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 45,
+        "apariciones": 48,
+        "noticias_mes": 228,
+        "porcentaje_noticias": 19.74
+      },
+      {
+        "mes": "2026-08",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 5,
+        "apariciones": 6,
+        "noticias_mes": 228,
+        "porcentaje_noticias": 2.19
+      },
+      {
+        "mes": "2026-09",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 106,
+        "apariciones": 137,
+        "noticias_mes": 220,
+        "porcentaje_noticias": 48.18
+      },
+      {
+        "mes": "2026-09",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 91,
+        "apariciones": 126,
+        "noticias_mes": 220,
+        "porcentaje_noticias": 41.36
+      },
+      {
+        "mes": "2026-09",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 46,
+        "apariciones": 53,
+        "noticias_mes": 220,
+        "porcentaje_noticias": 20.91
+      },
+      {
+        "mes": "2026-09",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 8,
+        "apariciones": 10,
+        "noticias_mes": 220,
+        "porcentaje_noticias": 3.64
+      },
+      {
+        "mes": "2026-10",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 119,
+        "apariciones": 152,
+        "noticias_mes": 227,
+        "porcentaje_noticias": 52.42
+      },
+      {
+        "mes": "2026-10",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 87,
+        "apariciones": 99,
+        "noticias_mes": 227,
+        "porcentaje_noticias": 38.33
+      },
+      {
+        "mes": "2026-10",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 46,
+        "apariciones": 62,
+        "noticias_mes": 227,
+        "porcentaje_noticias": 20.26
+      },
+      {
+        "mes": "2026-10",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 13,
+        "apariciones": 15,
+        "noticias_mes": 227,
+        "porcentaje_noticias": 5.73
+      }
+    ],
+    "por_medio": [
+      {
+        "fuente": "clarin.com",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 262,
+        "apariciones": 311,
+        "noticias_medio": 646,
+        "porcentaje_noticias": 40.56
+      },
+      {
+        "fuente": "clarin.com",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 244,
+        "apariciones": 321,
+        "noticias_medio": 646,
+        "porcentaje_noticias": 37.77
+      },
+      {
+        "fuente": "clarin.com",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 205,
+        "apariciones": 239,
+        "noticias_medio": 646,
+        "porcentaje_noticias": 31.73
+      },
+      {
+        "fuente": "clarin.com",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 28,
+        "apariciones": 36,
+        "noticias_medio": 646,
+        "porcentaje_noticias": 4.33
+      },
+      {
+        "fuente": "infobae.com",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 824,
+        "apariciones": 983,
+        "noticias_medio": 1702,
+        "porcentaje_noticias": 48.41
+      },
+      {
+        "fuente": "infobae.com",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 702,
+        "apariciones": 885,
+        "noticias_medio": 1702,
+        "porcentaje_noticias": 41.25
+      },
+      {
+        "fuente": "infobae.com",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 316,
+        "apariciones": 390,
+        "noticias_medio": 1702,
+        "porcentaje_noticias": 18.57
+      },
+      {
+        "fuente": "infobae.com",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 97,
+        "apariciones": 114,
+        "noticias_medio": 1702,
+        "porcentaje_noticias": 5.7
+      },
+      {
+        "fuente": "lanacion.com.ar",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 443,
+        "apariciones": 531,
+        "noticias_medio": 941,
+        "porcentaje_noticias": 47.08
+      },
+      {
+        "fuente": "lanacion.com.ar",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 393,
+        "apariciones": 490,
+        "noticias_medio": 941,
+        "porcentaje_noticias": 41.76
+      },
+      {
+        "fuente": "lanacion.com.ar",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 180,
+        "apariciones": 210,
+        "noticias_medio": 941,
+        "porcentaje_noticias": 19.13
+      },
+      {
+        "fuente": "lanacion.com.ar",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 30,
+        "apariciones": 38,
+        "noticias_medio": 941,
+        "porcentaje_noticias": 3.19
+      },
+      {
+        "fuente": "perfil.com",
+        "criterio": "sociologo",
+        "etiqueta": "sociólogo",
+        "noticias_con_aparicion": 511,
+        "apariciones": 713,
+        "noticias_medio": 856,
+        "porcentaje_noticias": 59.7
+      },
+      {
+        "fuente": "perfil.com",
+        "criterio": "sociologia",
+        "etiqueta": "sociología",
+        "noticias_con_aparicion": 311,
+        "apariciones": 430,
+        "noticias_medio": 856,
+        "porcentaje_noticias": 36.33
+      },
+      {
+        "fuente": "perfil.com",
+        "criterio": "sociologa",
+        "etiqueta": "socióloga",
+        "noticias_con_aparicion": 112,
+        "apariciones": 140,
+        "noticias_medio": 856,
+        "porcentaje_noticias": 13.08
+      },
+      {
+        "fuente": "perfil.com",
+        "criterio": "sociologico",
+        "etiqueta": "sociológico/a",
+        "noticias_con_aparicion": 49,
+        "apariciones": 67,
+        "noticias_medio": 856,
+        "porcentaje_noticias": 5.72
+      }
+    ]
+  }
+}

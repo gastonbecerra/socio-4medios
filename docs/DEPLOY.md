@@ -41,7 +41,7 @@ El corpus crudo y los JSON analíticos forman parte del repositorio de trabajo.
 La aplicación consume únicamente el JSON preparado en:
 
 ```text
-data/app/wrapped_data.json
+data/app/app_data.json
 ```
 
 ## Flujo de publicación
@@ -55,7 +55,7 @@ data/analisis/*.json
     ↓
 preparación del JSON de aplicación
     ↓
-data/app/wrapped_data.json
+data/app/app_data.json
     ↓
 servidor estático
 ```

@@ -22,6 +22,11 @@
       "patron": "\\bsociol[oó]gic[oa]s?\\b"
     }
   ],
+  "totales": {
+    "noticias": 4145,
+    "apariciones": 5898,
+    "noticias_con_aparicion": 4145
+  },
   "por_criterio": [
     {
       "criterio": "sociologo",

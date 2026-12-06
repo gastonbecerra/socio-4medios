@@ -72,7 +72,7 @@ La aplicación será un sitio estático en `app/`. Su nombre público es:
 El JSON agregado que consumirá la aplicación se generará posteriormente en:
 
 ```text
-data/app/wrapped_data.json
+data/app/app_data.json
 ```
 
 La aplicación no tendrá backend ni base de datos. Para probarla localmente

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sociología en los medios</title>
+  <style>
+    :root {
+      --ink: #21172d;
+      --muted: #756b80;
+      --line: #e6dff0;
+      --accent: #6b1bcf;
+      --soft: #f5efff;
+      --page: #160d20;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(145deg, #160d20, #35105f 70%, #6b1bcf);
+      font: 15px/1.45 "Open Sans", -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    main {
+      max-width: 900px;
+      min-height: 100vh;
+      margin: auto;
+      padding: 24px 18px 36px;
+    }
+
+    .story {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: white;
+      border-radius: 24px;
+      padding: clamp(28px, 7vw, 72px);
+      box-shadow: 0 22px 70px #0b061244;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+    h1 { max-width: 760px; font-size: clamp(38px, 8vw, 72px); line-height: 1; }
+    h2 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; }
+    .lead { max-width: 700px; color: var(--muted); font-size: 20px; }
+    .period { margin-top: 26px; color: var(--muted); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .metric {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+
+    .metric-label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric-value {
+      display: block;
+      margin-top: 4px;
+      color: var(--accent);
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .panel {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .panel h3 { margin-top: 0; }
+    .composition-row { margin: 18px 0; }
+    .bar-header { display: flex; justify-content: space-between; gap: 12px; }
+    .bar-track { height: 9px; margin-top: 5px; background: #eee; border-radius: 99px; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+    .muted { color: var(--muted); }
+
+    .mention-row { margin: 20px 0; }
+    .mention-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+    .mention-detail {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .heatmap {
+      display: grid;
+      gap: 5px;
+      margin-top: 26px;
+      overflow-x: auto;
+    }
+    .heat-row {
+      display: grid;
+      grid-template-columns: 70px repeat(12, minmax(34px, 1fr));
+      gap: 5px;
+      min-width: 560px;
+    }
+    .heat-label {
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .heat-month {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+    .heat-cell {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      color: var(--ink);
+      font-size: 11px;
+    }
+    .heat-cell.empty {
+      background: #f4f1f6;
+      color: #bbb;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 7px 3px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-size: 12px; }
+    td:last-child, th:last-child { text-align: right; }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    button {
+      padding: 9px 15px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      background: white;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    button:hover { background: var(--soft); }
+    button:disabled { cursor: default; opacity: .35; }
+    .progress { color: var(--muted); font-size: 13px; }
+    .error { color: #b42318; }
+
+    @media (max-width: 700px) {
+      .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app">Cargando datos…</main>
+
+  <script>
+    const app = document.querySelector("#app");
+    const dataUrl = "../data/app/app_data.json";
+    let data;
+    let screen = 0;
+
+    const fmt = value => Number(value || 0).toLocaleString("es-AR");
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
+
+    const period = d =>
+      `${d.periodo.desde} a ${d.periodo.hasta}`;
+
+    function metric(label, value) {
+      return `<div class="metric">
+        <span class="metric-label">${esc(label)}</span>
+        <strong class="metric-value">${fmt(value)}</strong>
+      </div>`;
+    }
+
+    function navigation() {
+      return `<div class="actions">
+        <button onclick="move(-1)" ${screen === 0 ? "disabled" : ""}>
+          ← Anterior
+        </button>
+        <span class="progress">${screen + 1} / 4</span>
+        <button onclick="move(1)" ${screen === 3 ? "disabled" : ""}>
+          Siguiente →
+        </button>
+      </div>`;
+    }
+
+    function cover() {
+      return `<section class="story">
+        <div class="eyebrow">Corpus bienal · cuatro medios</div>
+        <h1>Sociología en los medios</h1>
+        <p class="lead">
+          Dos años de noticias sobre Sociología en Infobae, Perfil,
+          La Nación y Clarín.
+        </p>
+        <p class="period">${esc(period(data))}</p>
+        ${navigation()}
+      </section>`;
+    }
+
+    function corpusScreen() {
+      const metrics = data.metricas.totales;
+      const media = data.metricas.por_medio;
+      const mentions = data.menciones.totales.apariciones;
+      const mediaLabels = {
+        "infobae.com": "Infobae",
+        "perfil.com": "Perfil",
+        "lanacion.com.ar": "La Nación",
+        "clarin.com": "Clarín"
+      };
+
+      const mediaBars = media.map(item => `
+        <div class="composition-row">
+          <div class="bar-header">
+            <span>${esc(mediaLabels[item.fuente] || item.fuente)}</span>
+            <strong>${item.proporcion}%</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill"
+              style="width:${item.proporcion}%"></div>
+          </div>
+        </div>
+      `).join("");
+
+      return `<section class="story">
+        <div class="eyebrow">El corpus en cifras</div>
+        <h2>Una base de 24 meses</h2>
+        <div class="metrics">
+          ${metric("Noticias", metrics.noticias)}
+          ${metric("Palabras", metrics.palabras)}
+          ${metric("Menciones", mentions)}
+        </div>
+        <div class="panel">
+          <h3>Composición por medio</h3>
+          <p class="muted">Proporción de noticias dentro del corpus.</p>
+          ${mediaBars}
+        </div>
+        ${navigation()}
+      </section>`;
+    }
+
+    function mentionsScreen() {
+      const mentions = data.menciones.por_criterio;
+      const max = Math.max(
+        ...mentions.map(item => Number(item.noticias_con_aparicion)),
+        1
+      );
+
+      const rows = mentions.map(item => `
+        <div class="mention-row">
+          <div class="mention-label">
+            <span>${esc(item.etiqueta)}</span>
+            <span>${fmt(item.noticias_con_aparicion)} noticias</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill"
+              style="width:${Number(item.noticias_con_aparicion) / max * 100}%"></div>
+          </div>
+          <div class="mention-detail">
+            ${fmt(item.apariciones)} apariciones ·
+            ${item.porcentaje_noticias}% del corpus
+          </div>
+        </div>
+      `).join("");
+
+      return `<section class="story">
+        <div class="eyebrow">Menciones específicas</div>
+        <h2>Sociólogo es la forma más representada</h2>
+        <div class="panel" style="margin-top:28px">
+          ${rows}
+        </div>
+        ${navigation()}
+      </section>`;
+    }
+
+    function heatmapScreen() {
+      const months = [
+        "Ene", "Feb", "Mar", "Abr", "May", "Jun",
+        "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"
+      ];
+      const monthly = data.metricas.por_mes;
+      const years = [...new Set(monthly.map(item => item.mes.slice(0, 4)))];
+      const values = monthly.map(item => Number(item.noticias));
+      const max = Math.max(...values, 1);
+      const lookup = Object.fromEntries(
+        monthly.map(item => [item.mes, Number(item.noticias)])
+      );
+
+      const rows = years.map(year => {
+        const cells = months.map((label, index) => {
+          const month = String(index + 1).padStart(2, "0");
+          const key = `${year}-${month}`;
+          const value = lookup[key];
+
+          if (value === undefined) {
+            return `<div class="heat-cell empty">–</div>`;
+          }
+
+          const opacity = .12 + (value / max) * .88;
+          return `<div class="heat-cell"
+            title="${key}: ${fmt(value)} noticias"
+            style="background:rgba(107,27,207,${opacity})">
+            ${fmt(value)}
+          </div>`;
+        }).join("");
+
+        return `<div class="heat-row">
+          <div class="heat-label">${year}</div>${cells}
+        </div>`;
+      }).join("");
+
+      return `<section class="story">
+        <div class="eyebrow">Presencia en el tiempo</div>
+        <h2>Una presencia estable en los medios</h2>
+        <div class="heatmap">
+          <div class="heat-row">
+            <div></div>
+            ${months.map(month => `<div class="heat-month">${month}</div>`).join("")}
+          </div>
+          ${rows}
+        </div>
+        ${navigation()}
+      </section>`;
+    }
+
+    function render() {
+      const screens = [cover, corpusScreen, mentionsScreen, heatmapScreen];
+      app.innerHTML = screens[screen]();
+    }
+
+    function move(direction) {
+      screen = Math.max(0, Math.min(3, screen + direction));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    fetch(dataUrl)
+      .then(response => {
+        if (!response.ok) throw new Error("No se pudo cargar app_data.json");
+        return response.json();
+      })
+      .then(json => {
+        data = json;
+        render();
+      })
+      .catch(error => {
+        app.innerHTML = `<section class="story error">
+          <h1>No se pudieron cargar los datos</h1>
+          <p>${esc(error.message)}</p>
+        </section>`;
+      });
+  </script>
+</body>
+</html>
