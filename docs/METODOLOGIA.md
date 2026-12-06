@@ -2,118 +2,148 @@
 
 ## Objeto y alcance
 
-**Sociología en los medios** describe la presencia de referencias a la
-sociología en un corpus de noticias de medios argentinos. No mide “la
-sociología” en abstracto ni representa exhaustivamente su presencia pública.
+**Sociología en los medios** analiza referencias textuales a la sociología en
+noticias de cuatro medios argentinos. El corpus permite describir un conjunto
+recolectado de noticias; no representa exhaustivamente la cobertura mediática
+argentina.
 
-Se trabajan dos ediciones con el mismo pipeline:
+El proyecto trabaja con un único corpus bienal:
 
-- **2026:** período hasta una fecha de corte explícita; el snapshot actual llega
-  a `2026-11-10` y sigue marcado como provisional.
-- **2025:** reconstrucción comparable de un período completo.
+```text
+2024-11-01 a 2026-10-31
+```
 
-Queda fuera de alcance **Sociología UFLO Wrapped**.
+## Corpus activo
 
-## Fuente y no duplicación
+La fuente canónica local es:
 
-El corpus canónico vive en otro proyecto. La ruta se configura mediante
-`WRAPPED_SOURCE_PATH`. Este proyecto conserva únicamente snapshots y resultados
-derivados necesarios para reproducir cada edición.
+```text
+data/raw/corpus_4medios_2024-2026.csv
+```
 
-## Filtro base
+Características:
 
-Una noticia válida debe:
+- 4.145 documentos;
+- 4 medios: Infobae, Perfil, La Nación y Clarín;
+- una fila por `id_url`;
+- texto completo en la columna `texto`;
+- cobertura mensual entre noviembre de 2024 y octubre de 2026.
 
-1. pertenecer al período declarado;
-2. tener `tipo == "noticia"`;
-3. tener texto no vacío;
-4. tener `status_parseo == "ok"`;
-5. contar con una mención confirmada;
-6. estar deduplicada por `id_url`.
+El corpus fue desacoplado del proyecto de recolección original. No se debe
+actualizar automáticamente desde otra carpeta o repositorio.
 
-Las exclusiones se registran en los informes de validación.
+## Construcción del corpus
 
-## Unidad y métricas
+La exportación original aplicó estos criterios:
 
-La unidad principal es el documento identificado por `id_url`. Se distinguen:
+1. período dentro del intervalo declarado;
+2. `tipo == "noticia"`;
+3. texto no vacío;
+4. estado de parseo exitoso;
+5. mención confirmada en al menos un párrafo;
+6. deduplicación por `id_url`;
+7. medio perteneciente al conjunto de cuatro medios seleccionados.
+
+La columna `texto` contiene el texto reconstruido a partir de los párrafos
+extraídos del HTML. No es el `snippet` del buscador.
+
+## Unidad de análisis
+
+La unidad principal es la noticia identificada por `id_url`.
+
+Se distinguen:
 
 - noticias;
-- párrafos totales;
-- párrafos con mención;
-- menciones;
 - medios;
-- fechas.
+- fechas;
+- palabras;
+- párrafos;
+- apariciones textuales;
+- noticias con al menos una aparición.
 
-Las menciones incidentales se conservan. La centralidad, el tipo de mención,
-el rol de una persona y el tema de la noticia son dimensiones diferentes.
+Una aparición textual no equivale a una persona, una referencia conceptual ni
+a una mención central. Es una coincidencia léxica según una regla explícita.
 
-## Temas STM
+## Pipeline activo
 
-El análisis temático utiliza las asignaciones reales del modelo
-`sin_parrafos_mencion`, con 15 tópicos. No se reemplazan por búsquedas manuales
-de palabras clave.
+```text
+00_explorar_corpus.R
+    ↓
+01_metricas_basicas.R
+    ↓
+02_menciones.R
+```
 
-Las etiquetas STM son exploratorias. Para visualizaciones se usan:
+### Exploración
 
-- `topic_dominante`;
-- `peso_dominante`;
-- `label_topic_dominante`;
-- `topic_1` a `topic_15`.
+`src/00_explorar_corpus.R` inspecciona estructura, fechas, distribución,
+faltantes y longitud textual. No escribe archivos.
+
+### Métricas básicas
+
+`src/01_metricas_basicas.R` calcula noticias, medios, palabras, párrafos y
+distribuciones temporales. Escribe:
+
+```text
+data/analisis/metricas_basicas.json
+```
+
+El conteo de párrafos utiliza los saltos de línea dobles conservados en el
+texto reconstruido.
+
+### Menciones léxicas
+
+`src/02_menciones.R` cuenta cuatro categorías:
+
+- `sociología`;
+- `sociólogo`;
+- `socióloga`;
+- `sociológico/a`.
+
+Para cada categoría distingue:
+
+- cantidad de apariciones;
+- cantidad de noticias con aparición;
+- proporción sobre el total correspondiente;
+- distribución mensual;
+- distribución por medio.
+
+Las categorías pueden superponerse. Sus cantidades no deben sumarse como si
+fueran conjuntos disjuntos.
+
+## Capas futuras
 
 ### Diccionarios
 
-Se prevén extracciones reproducibles de personas, instituciones y autores
-clásicos mediante diccionarios versionados. Estas extracciones serán una capa
-distinta del STM y del LLM: permiten contar noticias únicas con coincidencias
-normalizadas, pero dependen de las variantes y reglas de exclusión incluidas en
-cada diccionario.
-
-El script correspondiente es `src/05_analisis_diccionarios.R`. Hasta que los
-diccionarios canónicos estén disponibles, las pantallas de esta capa en el
-prototipo visual usan únicamente datos sintéticos de demostración.
-
-## Pipeline
-
-Los scripts se ejecutan desde la raíz:
+Los diccionarios activos se guardan en:
 
 ```text
-01_validar_fuente.R
-02_preparar_documentos.R
-03_analisis_descriptivo.R
-04_analisis_stm.R
-05_analisis_diccionarios.R
-06_seleccionar_muestra_llm.R
-07_anotar_llm.R
-08_informe_llm.R
-09_preparar_visualizaciones.R
+data/diccionarios/
 ```
 
-Los primeros cuatro scripts producen validación, documentos derivados y
-análisis base. El script 05 queda preparado para diccionarios canónicos cuando
-estos estén disponibles. Los scripts 06–08 son experimentales. El script 09
-genera los JSON consumidos por la interfaz.
+Son una capa distinta del análisis de menciones. Permitirán contar
+coincidencias de personas, instituciones o autores mediante variantes
+normalizadas.
 
-## Reproducibilidad
+### STM
 
-Cada edición debe conservar período, fecha de corte, filtros, insumos, modelo
-STM, scripts ejecutados y cantidades por etapa. Las salidas principales son:
+El modelado de tópicos queda fuera del pipeline actual. Si se incorpora,
+deberá leer el corpus local y guardar sus resultados derivados dentro de
+`data/`, sin depender del proyecto fuente original.
 
-```text
-exportaciones/<edicion>/
-├── documentos_wrapped.csv
-├── metricas.json
-├── wrapped_data.json
-└── muestra_llm.csv              # solo si se usa la prueba LLM
-```
+Las etiquetas STM serán exploratorias y no equivaldrán automáticamente a
+categorías sustantivas.
 
-Las tablas LLM de prueba, cuando existan, son `anotaciones_llm.csv` y
-`coherencia_llm.csv`. Los informes se guardan en `informes/`.
+### LLM
+
+La anotación con LLM continúa fuera de alcance hasta completar un piloto
+metodológico. Sus condiciones están documentadas en `docs/LLM.md`.
 
 ## Limitaciones
 
-- `sociolog*` no identifica todas las noticias relevantes.
-- Una mención no implica centralidad temática.
-- La cobertura depende de la disponibilidad e indexación de cada medio.
-- Los medios pueden estar desigualmente representados.
-- Puede haber textos incompletos o documentos sin tópico.
-- STM y LLM son herramientas analíticas, no clasificaciones naturales.
+- La cobertura depende de la indexación y disponibilidad de los medios.
+- Los cuatro medios no tienen necesariamente igual volumen editorial.
+- Una mención textual no implica centralidad temática.
+- El texto extraído puede conservar elementos editoriales del HTML.
+- Las categorías léxicas dependen de sus expresiones regulares.
+- Las conclusiones describen este corpus, no la totalidad del campo mediático.

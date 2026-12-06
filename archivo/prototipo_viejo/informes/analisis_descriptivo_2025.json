@@ -1,0 +1,148 @@
+{
+  "edition_year": 2025,
+  "unit": "documento",
+  "total": {
+    "noticias": 2110,
+    "medios": 9,
+    "parrafos": 44389,
+    "parrafos_mencion": 2669,
+    "menciones": 2805
+  },
+  "monthly": [
+    {
+      "mes": "2025-01",
+      "noticias": 103,
+      "parrafos": 2214,
+      "parrafos_mencion": 123,
+      "menciones": 125
+    },
+    {
+      "mes": "2025-02",
+      "noticias": 203,
+      "parrafos": 4273,
+      "parrafos_mencion": 251,
+      "menciones": 270
+    },
+    {
+      "mes": "2025-03",
+      "noticias": 54,
+      "parrafos": 1009,
+      "parrafos_mencion": 63,
+      "menciones": 63
+    },
+    {
+      "mes": "2025-04",
+      "noticias": 218,
+      "parrafos": 4497,
+      "parrafos_mencion": 272,
+      "menciones": 284
+    },
+    {
+      "mes": "2025-05",
+      "noticias": 262,
+      "parrafos": 5352,
+      "parrafos_mencion": 335,
+      "menciones": 351
+    },
+    {
+      "mes": "2025-06",
+      "noticias": 184,
+      "parrafos": 3394,
+      "parrafos_mencion": 226,
+      "menciones": 240
+    },
+    {
+      "mes": "2025-07",
+      "noticias": 160,
+      "parrafos": 3337,
+      "parrafos_mencion": 185,
+      "menciones": 192
+    },
+    {
+      "mes": "2025-08",
+      "noticias": 166,
+      "parrafos": 3789,
+      "parrafos_mencion": 224,
+      "menciones": 240
+    },
+    {
+      "mes": "2025-09",
+      "noticias": 223,
+      "parrafos": 4776,
+      "parrafos_mencion": 291,
+      "menciones": 310
+    },
+    {
+      "mes": "2025-10",
+      "noticias": 224,
+      "parrafos": 4867,
+      "parrafos_mencion": 292,
+      "menciones": 299
+    },
+    {
+      "mes": "2025-11",
+      "noticias": 138,
+      "parrafos": 2937,
+      "parrafos_mencion": 189,
+      "menciones": 196
+    },
+    {
+      "mes": "2025-12",
+      "noticias": 175,
+      "parrafos": 3944,
+      "parrafos_mencion": 218,
+      "menciones": 235
+    }
+  ],
+  "media": [
+    {
+      "fuente": "www.infobae.com",
+      "noticias": 747,
+      "menciones": 961
+    },
+    {
+      "fuente": "www.lanacion.com.ar",
+      "noticias": 489,
+      "menciones": 659
+    },
+    {
+      "fuente": "www.perfil.com",
+      "noticias": 333,
+      "menciones": 484
+    },
+    {
+      "fuente": "www.clarin.com",
+      "noticias": 264,
+      "menciones": 356
+    },
+    {
+      "fuente": "www.ambito.com",
+      "noticias": 94,
+      "menciones": 129
+    },
+    {
+      "fuente": "www.lavoz.com.ar",
+      "noticias": 91,
+      "menciones": 108
+    },
+    {
+      "fuente": "www.cronista.com",
+      "noticias": 67,
+      "menciones": 76
+    },
+    {
+      "fuente": "www.iprofesional.com",
+      "noticias": 24,
+      "menciones": 31
+    },
+    {
+      "fuente": "www.eldestapeweb.com",
+      "noticias": 1,
+      "menciones": 1
+    }
+  ],
+  "denominators": {
+    "noticias": 2110,
+    "medios": 9
+  }
+}

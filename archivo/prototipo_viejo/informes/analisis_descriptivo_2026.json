@@ -1,0 +1,231 @@
+{
+  "edition_year": 2026,
+  "unit": "documento",
+  "total": {
+    "noticias": 2844,
+    "medios": 27,
+    "parrafos": 62732,
+    "parrafos_mencion": 3825,
+    "menciones": 4009
+  },
+  "monthly": [
+    {
+      "mes": "2026-01",
+      "noticias": 109,
+      "parrafos": 2303,
+      "parrafos_mencion": 143,
+      "menciones": 152
+    },
+    {
+      "mes": "2026-02",
+      "noticias": 168,
+      "parrafos": 3635,
+      "parrafos_mencion": 219,
+      "menciones": 234
+    },
+    {
+      "mes": "2026-03",
+      "noticias": 169,
+      "parrafos": 3473,
+      "parrafos_mencion": 232,
+      "menciones": 238
+    },
+    {
+      "mes": "2026-04",
+      "noticias": 254,
+      "parrafos": 5489,
+      "parrafos_mencion": 328,
+      "menciones": 343
+    },
+    {
+      "mes": "2026-05",
+      "noticias": 237,
+      "parrafos": 4586,
+      "parrafos_mencion": 345,
+      "menciones": 355
+    },
+    {
+      "mes": "2026-06",
+      "noticias": 261,
+      "parrafos": 6417,
+      "parrafos_mencion": 351,
+      "menciones": 365
+    },
+    {
+      "mes": "2026-07",
+      "noticias": 370,
+      "parrafos": 8092,
+      "parrafos_mencion": 486,
+      "menciones": 512
+    },
+    {
+      "mes": "2026-08",
+      "noticias": 389,
+      "parrafos": 8194,
+      "parrafos_mencion": 506,
+      "menciones": 529
+    },
+    {
+      "mes": "2026-09",
+      "noticias": 357,
+      "parrafos": 7661,
+      "parrafos_mencion": 472,
+      "menciones": 504
+    },
+    {
+      "mes": "2026-10",
+      "noticias": 378,
+      "parrafos": 8290,
+      "parrafos_mencion": 491,
+      "menciones": 508
+    },
+    {
+      "mes": "2026-11",
+      "noticias": 152,
+      "parrafos": 4592,
+      "parrafos_mencion": 252,
+      "menciones": 269
+    }
+  ],
+  "media": [
+    {
+      "fuente": "www.infobae.com",
+      "noticias": 836,
+      "menciones": 1173
+    },
+    {
+      "fuente": "www.perfil.com",
+      "noticias": 523,
+      "menciones": 818
+    },
+    {
+      "fuente": "www.lanacion.com.ar",
+      "noticias": 384,
+      "menciones": 507
+    },
+    {
+      "fuente": "www.clarin.com",
+      "noticias": 348,
+      "menciones": 486
+    },
+    {
+      "fuente": "www.lavoz.com.ar",
+      "noticias": 102,
+      "menciones": 125
+    },
+    {
+      "fuente": "www.ambito.com",
+      "noticias": 77,
+      "menciones": 94
+    },
+    {
+      "fuente": "www.eldestapeweb.com",
+      "noticias": 75,
+      "menciones": 99
+    },
+    {
+      "fuente": "www.mdzol.com",
+      "noticias": 60,
+      "menciones": 102
+    },
+    {
+      "fuente": "tn.com.ar",
+      "noticias": 51,
+      "menciones": 63
+    },
+    {
+      "fuente": "www.cronista.com",
+      "noticias": 50,
+      "menciones": 61
+    },
+    {
+      "fuente": "www.lagaceta.com.ar",
+      "noticias": 47,
+      "menciones": 61
+    },
+    {
+      "fuente": "www.losandes.com.ar",
+      "noticias": 47,
+      "menciones": 55
+    },
+    {
+      "fuente": "www.diariodecuyo.com.ar",
+      "noticias": 34,
+      "menciones": 35
+    },
+    {
+      "fuente": "www.elliberal.com.ar",
+      "noticias": 27,
+      "menciones": 63
+    },
+    {
+      "fuente": "www.iprofesional.com",
+      "noticias": 24,
+      "menciones": 34
+    },
+    {
+      "fuente": "www.ellitoral.com",
+      "noticias": 23,
+      "menciones": 43
+    },
+    {
+      "fuente": "www.lacapital.com.ar",
+      "noticias": 22,
+      "menciones": 28
+    },
+    {
+      "fuente": "www.eldia.com",
+      "noticias": 21,
+      "menciones": 28
+    },
+    {
+      "fuente": "www.rionegro.com.ar",
+      "noticias": 18,
+      "menciones": 26
+    },
+    {
+      "fuente": "www.eltribuno.com",
+      "noticias": 16,
+      "menciones": 22
+    },
+    {
+      "fuente": "www.elterritorio.com.ar",
+      "noticias": 15,
+      "menciones": 27
+    },
+    {
+      "fuente": "www.cronica.com.ar",
+      "noticias": 12,
+      "menciones": 15
+    },
+    {
+      "fuente": "www.todojujuy.com",
+      "noticias": 9,
+      "menciones": 14
+    },
+    {
+      "fuente": "www.elonce.com",
+      "noticias": 8,
+      "menciones": 9
+    },
+    {
+      "fuente": "www.lapoliticaonline.com",
+      "noticias": 7,
+      "menciones": 7
+    },
+    {
+      "fuente": "www.tiemposur.com.ar",
+      "noticias": 5,
+      "menciones": 9
+    },
+    {
+      "fuente": "perfil.com",
+      "noticias": 3,
+      "menciones": 5
+    }
+  ],
+  "denominators": {
+    "noticias": 2844,
+    "medios": 27
+  }
+}

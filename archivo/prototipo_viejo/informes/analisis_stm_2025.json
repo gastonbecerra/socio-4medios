@@ -1,0 +1,491 @@
+{
+  "edition_year": 2025,
+  "model": "sin_parrafos_mencion",
+  "unit": "documento",
+  "denominator": 2100,
+  "documentos_sin_topic": 10,
+  "dominant_topics": [
+    {
+      "topic": 9,
+      "label": "9 - personas, vida, jóvenes",
+      "noticias": 236,
+      "porcentaje": 11.24,
+      "terms_5": "personas, vida, jóvenes, salud, sociales"
+    },
+    {
+      "topic": 14,
+      "label": "14 - vida, hace, siempre",
+      "noticias": 221,
+      "porcentaje": 10.52,
+      "terms_5": "vida, hace, siempre, gente, tiempo"
+    },
+    {
+      "topic": 11,
+      "label": "11 - mundo, social, política",
+      "noticias": 215,
+      "porcentaje": 10.24,
+      "terms_5": "mundo, social, política, sociedad, historia"
+    },
+    {
+      "topic": 4,
+      "label": "4 - milei, gobierno, presidente",
+      "noticias": 192,
+      "porcentaje": 9.14,
+      "terms_5": "milei, gobierno, presidente, peronismo, javier"
+    },
+    {
+      "topic": 5,
+      "label": "5 - universidad, educación, estudiantes",
+      "noticias": 184,
+      "porcentaje": 8.76,
+      "terms_5": "universidad, educación, estudiantes, inteligencia, ciencias"
+    },
+    {
+      "topic": 10,
+      "label": "10 - nacional, gobierno, derechos",
+      "noticias": 177,
+      "porcentaje": 8.43,
+      "terms_5": "nacional, gobierno, derechos, diciembre, país"
+    },
+    {
+      "topic": 3,
+      "label": "3 - pobreza, millones, argentina",
+      "noticias": 168,
+      "porcentaje": 8,
+      "terms_5": "pobreza, millones, argentina, trabajo, ingresos"
+    },
+    {
+      "topic": 2,
+      "label": "2 - unidos, trump, guerra",
+      "noticias": 165,
+      "porcentaje": 7.86,
+      "terms_5": "unidos, trump, guerra, china, dijo"
+    },
+    {
+      "topic": 15,
+      "label": "15 - obra, arte, libro",
+      "noticias": 146,
+      "porcentaje": 6.95,
+      "terms_5": "obra, arte, libro, historia, aires"
+    },
+    {
+      "topic": 6,
+      "label": "6 - dijo, policía, violencia",
+      "noticias": 133,
+      "porcentaje": 6.33,
+      "terms_5": "dijo, policía, violencia, tras, luego"
+    },
+    {
+      "topic": 13,
+      "label": "13 - argentina, entonces, creo",
+      "noticias": 91,
+      "porcentaje": 4.33,
+      "terms_5": "argentina, entonces, creo, política, ahora"
+    },
+    {
+      "topic": 12,
+      "label": "12 - política, derecha, partido",
+      "noticias": 77,
+      "porcentaje": 3.67,
+      "terms_5": "política, derecha, partido, brasil, elecciones"
+    },
+    {
+      "topic": 8,
+      "label": "8 - mujeres, españa, texto",
+      "noticias": 48,
+      "porcentaje": 2.29,
+      "terms_5": "mujeres, españa, texto, madrid, género"
+    },
+    {
+      "topic": 7,
+      "label": "7 - argentina, mundial, fútbol",
+      "noticias": 36,
+      "porcentaje": 1.71,
+      "terms_5": "argentina, mundial, fútbol, país, argentino"
+    },
+    {
+      "topic": 1,
+      "label": "1 - estadounidense, español, futbolista",
+      "noticias": 11,
+      "porcentaje": 0.52,
+      "terms_5": "estadounidense, español, futbolista, político, actor"
+    }
+  ],
+  "topic_terms": [
+    {
+      "topic": 1,
+      "term": "estadounidense",
+      "beta": 0.0481
+    },
+    {
+      "topic": 1,
+      "term": "español",
+      "beta": 0.0296
+    },
+    {
+      "topic": 1,
+      "term": "futbolista",
+      "beta": 0.0249
+    },
+    {
+      "topic": 1,
+      "term": "político",
+      "beta": 0.0224
+    },
+    {
+      "topic": 1,
+      "term": "actor",
+      "beta": 0.0201
+    },
+    {
+      "topic": 2,
+      "term": "unidos",
+      "beta": 0.0265
+    },
+    {
+      "topic": 2,
+      "term": "trump",
+      "beta": 0.0256
+    },
+    {
+      "topic": 2,
+      "term": "guerra",
+      "beta": 0.0188
+    },
+    {
+      "topic": 2,
+      "term": "china",
+      "beta": 0.0111
+    },
+    {
+      "topic": 2,
+      "term": "dijo",
+      "beta": 0.0103
+    },
+    {
+      "topic": 3,
+      "term": "pobreza",
+      "beta": 0.0101
+    },
+    {
+      "topic": 3,
+      "term": "millones",
+      "beta": 0.0087
+    },
+    {
+      "topic": 3,
+      "term": "argentina",
+      "beta": 0.0085
+    },
+    {
+      "topic": 3,
+      "term": "trabajo",
+      "beta": 0.0075
+    },
+    {
+      "topic": 3,
+      "term": "ingresos",
+      "beta": 0.0072
+    },
+    {
+      "topic": 4,
+      "term": "milei",
+      "beta": 0.0407
+    },
+    {
+      "topic": 4,
+      "term": "gobierno",
+      "beta": 0.0227
+    },
+    {
+      "topic": 4,
+      "term": "presidente",
+      "beta": 0.0133
+    },
+    {
+      "topic": 4,
+      "term": "peronismo",
+      "beta": 0.0121
+    },
+    {
+      "topic": 4,
+      "term": "javier",
+      "beta": 0.0104
+    },
+    {
+      "topic": 5,
+      "term": "universidad",
+      "beta": 0.0179
+    },
+    {
+      "topic": 5,
+      "term": "educación",
+      "beta": 0.0152
+    },
+    {
+      "topic": 5,
+      "term": "estudiantes",
+      "beta": 0.0105
+    },
+    {
+      "topic": 5,
+      "term": "inteligencia",
+      "beta": 0.009
+    },
+    {
+      "topic": 5,
+      "term": "ciencias",
+      "beta": 0.0085
+    },
+    {
+      "topic": 6,
+      "term": "dijo",
+      "beta": 0.008
+    },
+    {
+      "topic": 6,
+      "term": "policía",
+      "beta": 0.0072
+    },
+    {
+      "topic": 6,
+      "term": "violencia",
+      "beta": 0.007
+    },
+    {
+      "topic": 6,
+      "term": "tras",
+      "beta": 0.0067
+    },
+    {
+      "topic": 6,
+      "term": "luego",
+      "beta": 0.0062
+    },
+    {
+      "topic": 7,
+      "term": "argentina",
+      "beta": 0.0311
+    },
+    {
+      "topic": 7,
+      "term": "mundial",
+      "beta": 0.0174
+    },
+    {
+      "topic": 7,
+      "term": "fútbol",
+      "beta": 0.0148
+    },
+    {
+      "topic": 7,
+      "term": "país",
+      "beta": 0.0121
+    },
+    {
+      "topic": 7,
+      "term": "argentino",
+      "beta": 0.0099
+    },
+    {
+      "topic": 8,
+      "term": "mujeres",
+      "beta": 0.0358
+    },
+    {
+      "topic": 8,
+      "term": "españa",
+      "beta": 0.0235
+    },
+    {
+      "topic": 8,
+      "term": "texto",
+      "beta": 0.0221
+    },
+    {
+      "topic": 8,
+      "term": "madrid",
+      "beta": 0.0205
+    },
+    {
+      "topic": 8,
+      "term": "género",
+      "beta": 0.0154
+    },
+    {
+      "topic": 9,
+      "term": "personas",
+      "beta": 0.0187
+    },
+    {
+      "topic": 9,
+      "term": "vida",
+      "beta": 0.0096
+    },
+    {
+      "topic": 9,
+      "term": "jóvenes",
+      "beta": 0.009
+    },
+    {
+      "topic": 9,
+      "term": "salud",
+      "beta": 0.0077
+    },
+    {
+      "topic": 9,
+      "term": "sociales",
+      "beta": 0.0072
+    },
+    {
+      "topic": 10,
+      "term": "nacional",
+      "beta": 0.0156
+    },
+    {
+      "topic": 10,
+      "term": "gobierno",
+      "beta": 0.0121
+    },
+    {
+      "topic": 10,
+      "term": "derechos",
+      "beta": 0.0088
+    },
+    {
+      "topic": 10,
+      "term": "diciembre",
+      "beta": 0.0084
+    },
+    {
+      "topic": 10,
+      "term": "país",
+      "beta": 0.0077
+    },
+    {
+      "topic": 11,
+      "term": "mundo",
+      "beta": 0.0099
+    },
+    {
+      "topic": 11,
+      "term": "social",
+      "beta": 0.0084
+    },
+    {
+      "topic": 11,
+      "term": "política",
+      "beta": 0.0081
+    },
+    {
+      "topic": 11,
+      "term": "sociedad",
+      "beta": 0.0079
+    },
+    {
+      "topic": 11,
+      "term": "historia",
+      "beta": 0.0072
+    },
+    {
+      "topic": 12,
+      "term": "política",
+      "beta": 0.0168
+    },
+    {
+      "topic": 12,
+      "term": "derecha",
+      "beta": 0.0159
+    },
+    {
+      "topic": 12,
+      "term": "partido",
+      "beta": 0.0152
+    },
+    {
+      "topic": 12,
+      "term": "brasil",
+      "beta": 0.014
+    },
+    {
+      "topic": 12,
+      "term": "elecciones",
+      "beta": 0.0132
+    },
+    {
+      "topic": 13,
+      "term": "argentina",
+      "beta": 0.0186
+    },
+    {
+      "topic": 13,
+      "term": "entonces",
+      "beta": 0.0123
+    },
+    {
+      "topic": 13,
+      "term": "creo",
+      "beta": 0.0115
+    },
+    {
+      "topic": 13,
+      "term": "política",
+      "beta": 0.0105
+    },
+    {
+      "topic": 13,
+      "term": "ahora",
+      "beta": 0.01
+    },
+    {
+      "topic": 14,
+      "term": "vida",
+      "beta": 0.0123
+    },
+    {
+      "topic": 14,
+      "term": "hace",
+      "beta": 0.0099
+    },
+    {
+      "topic": 14,
+      "term": "siempre",
+      "beta": 0.0097
+    },
+    {
+      "topic": 14,
+      "term": "gente",
+      "beta": 0.0092
+    },
+    {
+      "topic": 14,
+      "term": "tiempo",
+      "beta": 0.0085
+    },
+    {
+      "topic": 15,
+      "term": "obra",
+      "beta": 0.0117
+    },
+    {
+      "topic": 15,
+      "term": "arte",
+      "beta": 0.0094
+    },
+    {
+      "topic": 15,
+      "term": "libro",
+      "beta": 0.0093
+    },
+    {
+      "topic": 15,
+      "term": "historia",
+      "beta": 0.0086
+    },
+    {
+      "topic": 15,
+      "term": "aires",
+      "beta": 0.008
+    }
+  ]
+}

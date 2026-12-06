@@ -1,161 +1,131 @@
 # Visualizaciones
 
-La interfaz es un prototipo narrativo autocontenido de **Sociología en los
-Diarios Argentinos**. Está pensado como una secuencia de tarjetas o
-infografías, similar a un Wrapped o Recap, y no como una página web tradicional
-con encabezado, contenido y pie.
+## Producto
 
-El vínculo con Recursos Sociológicos se resuelve mediante un enlace discreto.
-La estética propia utiliza el violeta institucional como color principal
-(`#6b1bcf`) sin copiar la identidad de otras experiencias Wrapped.
+La aplicación será una experiencia web estática titulada:
 
-## Fuente
+> **Sociología en los medios**
 
-`src/09_preparar_visualizaciones.R` genera:
+El directorio activo de la aplicación es:
 
 ```text
-exportaciones/2025/wrapped_data.json
-exportaciones/2026/wrapped_data.json
+app/
 ```
 
-Estos archivos son regenerables y no contienen el texto completo de las
-noticias. La interfaz está en `visualizaciones/index.html`.
-
-## Contenido actual
-
-La versión actual contiene quince pantallas:
-
-1. apertura;
-2. objetivo;
-3. volumen general;
-4. evolución mensual;
-5. tópicos STM;
-6. heatmap de tópicos;
-7. comparación 2025–2026;
-8. centralidad LLM;
-9. roles LLM;
-10. instituciones;
-11. personas;
-12. interacción sobre autores clásicos;
-13. autores clásicos;
-14. autores clásicos asociados con tópicos;
-15. información del proyecto.
-
-Las pantallas de centralidad y roles utilizan datos sintéticos para probar la
-narrativa. Las pantallas de instituciones, personas y autores clásicos también
-son demostrativas hasta que se ejecuten los diccionarios canónicos. Ninguno de
-esos valores debe interpretarse como resultado.
-
-Las pantallas que sí consumen datos actuales son las descriptivas, STM y la
-comparación. La interfaz no consume las tablas reales LLM para producir
-resultados públicos.
-
-## Capas y fuentes
-
-| Capa | Fuente | Estado en la interfaz |
-|---|---|---|
-| Descriptiva | `metricas.json`, `documentos_wrapped.csv`, `wrapped_data.json` | datos actuales |
-| STM | `topic_dominante`, `label_topic_dominante`, `topic_1`–`topic_15` | datos actuales |
-| Diccionarios | `src/05_analisis_diccionarios.R` y diccionarios canónicos | pantallas sintéticas |
-| LLM | `anotaciones_llm.csv`, `coherencia_llm.csv` | pantallas sintéticas |
-
-Los JSON visuales no contienen el texto completo de las noticias. Las pantallas
-de diccionarios y LLM serán reemplazadas por agregados reproducibles cuando los
-procesamientos correspondientes estén cerrados.
-
-## Tecnología y arquitectura
-
-### Interfaz
-
-La interfaz actual es un sitio estático construido con:
-
-- HTML5;
-- CSS escrito en el propio archivo de la interfaz;
-- JavaScript vanilla, sin Angular, React, Vue ni otro framework;
-- `fetch()` para cargar los JSON generados;
-- sin base de datos;
-- sin backend;
-- sin bundler ni proceso de compilación frontend;
-- sin dependencia de `npm` para ejecutarse.
-
-El archivo principal es:
+El JSON agregado que consumirá la interfaz se guardará en:
 
 ```text
-visualizaciones/index.html
+data/app/wrapped_data.json
 ```
 
-La interfaz carga de forma relativa:
+La interfaz no leerá el CSV directamente. Los scripts R prepararán los
+agregados y la aplicación solo presentará esos datos.
+
+## Principios de presentación
+
+- indicar siempre el período analizado;
+- indicar la unidad de cada cifra;
+- indicar el denominador de los porcentajes;
+- distinguir cantidad de noticias de cantidad de apariciones;
+- no presentar un ranking como medida de importancia objetiva;
+- identificar como exploratorios los resultados STM;
+- identificar como provisionales los resultados LLM;
+- no mostrar datos sintéticos como si fueran resultados.
+
+## Pantallas previstas
+
+### 1. Apertura
+
+Presentación del proyecto, corpus y período:
 
 ```text
-exportaciones/2025/wrapped_data.json
-exportaciones/2026/wrapped_data.json
+noviembre de 2024 – octubre de 2026
 ```
 
-Por eso debe servirse mediante HTTP local o desde un servidor web. No se debe
-abrir directamente como archivo `file://`, porque el navegador puede bloquear
-la carga de los JSON por restricciones de origen.
+### 2. El corpus en cifras
 
-La navegación narrativa, las tarjetas, los gráficos de barras y el heatmap se
-generan en el navegador mediante JavaScript. Las pantallas LLM y de
-diccionarios usan valores sintéticos definidos en el prototipo hasta que los
-agregados reproducibles estén disponibles.
+Métricas básicas:
 
-### Preparación de datos
+- noticias;
+- medios;
+- palabras;
+- párrafos;
+- período.
 
-La capa de datos visuales se prepara con R mediante:
-
-- `dplyr`;
-- `tidyr`;
-- `readr`;
-- `jsonlite`.
-
-El script es:
+Fuente:
 
 ```text
-src/09_preparar_visualizaciones.R
+data/analisis/metricas_basicas.json
 ```
 
-Lee los snapshots anuales y sus informes de validación, verifica las columnas
-STM requeridas y escribe los JSON agregados. No lee `.env`, no accede
-directamente al proyecto fuente y no copia el texto completo de las noticias.
+### 3. Distribución temporal
 
-La arquitectura es deliberadamente simple:
+Noticias por mes y año, con posibilidad de mostrar:
+
+- volumen mensual;
+- palabras mensuales;
+- párrafos mensuales.
+
+### 4. Los cuatro medios
+
+Noticias y proporción por:
+
+- Infobae;
+- Perfil;
+- La Nación;
+- Clarín.
+
+Debe aclararse que la proporción describe la composición del corpus, no la
+importancia de cada medio.
+
+### 5. ¿Cómo aparece la sociología?
+
+Comparación de:
+
+- sociología;
+- sociólogo;
+- socióloga;
+- sociológico/a.
+
+La pantalla debe distinguir:
+
+- noticias con aparición;
+- apariciones totales;
+- porcentaje de noticias.
+
+Fuente:
 
 ```text
-CSV + JSON de la edición
-          │
-          ▼
-src/09_preparar_visualizaciones.R
-          │
-          ▼
-wrapped_data.json
-          │
-          ▼
-visualizaciones/index.html
+data/analisis/menciones.json
 ```
 
-No hay una aplicación Angular ni una API separada. Si en el futuro se adopta
-un framework, deberá conservarse el mismo contrato de `wrapped_data.json` y la
-separación entre datos descriptivos, STM, diccionarios y LLM.
+## Capas futuras
 
-## Reglas de presentación
+STM, diccionarios de entidades y LLM podrán incorporarse como pantallas
+separadas. Cada capa debe conservar su propio origen y estado metodológico.
 
-- 2026 debe mostrar siempre su período y estado provisional.
-- No comparar totales como si 2025 y 2026 tuvieran igual duración.
-- Los rankings describen el corpus, no importancia objetiva.
-- Los tópicos STM deben identificarse como exploratorios.
-- Toda cifra debe indicar unidad y denominador.
-- No usar keywords para reemplazar el STM.
-- Los datos sintéticos deben identificarse de forma visible.
-- Las capas LLM y diccionarios no deben presentarse como resultados hasta
-  contar con procesamientos reproducibles y revisados.
+No se incorporará una capa a la aplicación hasta que exista un JSON
+reproducible y una definición clara de sus unidades.
 
-## Ejecución
+## Arquitectura
 
-Desde la raíz:
-
-```powershell
-Rscript src/09_preparar_visualizaciones.R
+```text
+data/raw/corpus_4medios_2024-2026.csv
+              │
+              ▼
+       scripts R de análisis
+              │
+              ▼
+       data/analisis/*.json
+              │
+              ▼
+   script de preparación de la app
+              │
+              ▼
+      data/app/wrapped_data.json
+              │
+              ▼
+          app/index.html
 ```
 
-La interfaz debe servirse mediante HTTP local para cargar los JSON.
+La aplicación será HTML, CSS y JavaScript sin backend ni base de datos.

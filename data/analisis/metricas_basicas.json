@@ -1,0 +1,967 @@
+{
+  "corpus": "corpus_4medios_2024-2026",
+  "periodo": {
+    "desde": "2024-11-01",
+    "hasta": "2026-10-31"
+  },
+  "totales": {
+    "noticias": 4145,
+    "medios": 4,
+    "palabras": 5081764,
+    "palabras_promedio": 1225.9986,
+    "palabras_mediana": 883,
+    "parrafos": 91095,
+    "parrafos_promedio": 21.9771,
+    "parrafos_mediana": 17,
+    "caracteres": 31412302
+  },
+  "por_anio": [
+    {
+      "anio": "2024",
+      "noticias": 336,
+      "proporcion": 8.11
+    },
+    {
+      "anio": "2025",
+      "noticias": 1833,
+      "proporcion": 44.22
+    },
+    {
+      "anio": "2026",
+      "noticias": 1976,
+      "proporcion": 47.67
+    }
+  ],
+  "por_mes": [
+    {
+      "mes": "2024-11",
+      "noticias": 187,
+      "proporcion": 4.51
+    },
+    {
+      "mes": "2024-12",
+      "noticias": 149,
+      "proporcion": 3.59
+    },
+    {
+      "mes": "2025-01",
+      "noticias": 93,
+      "proporcion": 2.24
+    },
+    {
+      "mes": "2025-02",
+      "noticias": 177,
+      "proporcion": 4.27
+    },
+    {
+      "mes": "2025-03",
+      "noticias": 48,
+      "proporcion": 1.16
+    },
+    {
+      "mes": "2025-04",
+      "noticias": 184,
+      "proporcion": 4.44
+    },
+    {
+      "mes": "2025-05",
+      "noticias": 228,
+      "proporcion": 5.5
+    },
+    {
+      "mes": "2025-06",
+      "noticias": 162,
+      "proporcion": 3.91
+    },
+    {
+      "mes": "2025-07",
+      "noticias": 142,
+      "proporcion": 3.43
+    },
+    {
+      "mes": "2025-08",
+      "noticias": 144,
+      "proporcion": 3.47
+    },
+    {
+      "mes": "2025-09",
+      "noticias": 187,
+      "proporcion": 4.51
+    },
+    {
+      "mes": "2025-10",
+      "noticias": 192,
+      "proporcion": 4.63
+    },
+    {
+      "mes": "2025-11",
+      "noticias": 125,
+      "proporcion": 3.02
+    },
+    {
+      "mes": "2025-12",
+      "noticias": 151,
+      "proporcion": 3.64
+    },
+    {
+      "mes": "2026-01",
+      "noticias": 99,
+      "proporcion": 2.39
+    },
+    {
+      "mes": "2026-02",
+      "noticias": 145,
+      "proporcion": 3.5
+    },
+    {
+      "mes": "2026-03",
+      "noticias": 152,
+      "proporcion": 3.67
+    },
+    {
+      "mes": "2026-04",
+      "noticias": 230,
+      "proporcion": 5.55
+    },
+    {
+      "mes": "2026-05",
+      "noticias": 221,
+      "proporcion": 5.33
+    },
+    {
+      "mes": "2026-06",
+      "noticias": 221,
+      "proporcion": 5.33
+    },
+    {
+      "mes": "2026-07",
+      "noticias": 233,
+      "proporcion": 5.62
+    },
+    {
+      "mes": "2026-08",
+      "noticias": 228,
+      "proporcion": 5.5
+    },
+    {
+      "mes": "2026-09",
+      "noticias": 220,
+      "proporcion": 5.31
+    },
+    {
+      "mes": "2026-10",
+      "noticias": 227,
+      "proporcion": 5.48
+    }
+  ],
+  "por_medio": [
+    {
+      "fuente": "infobae.com",
+      "noticias": 1702,
+      "palabras": 1660952,
+      "parrafos": 32845,
+      "palabras_promedio": 975.8825,
+      "parrafos_promedio": 19.2979,
+      "proporcion": 41.06
+    },
+    {
+      "fuente": "lanacion.com.ar",
+      "noticias": 941,
+      "palabras": 1339260,
+      "parrafos": 22050,
+      "palabras_promedio": 1423.2306,
+      "parrafos_promedio": 23.4325,
+      "proporcion": 22.7
+    },
+    {
+      "fuente": "perfil.com",
+      "noticias": 856,
+      "palabras": 1284708,
+      "parrafos": 19442,
+      "palabras_promedio": 1500.8271,
+      "parrafos_promedio": 22.7126,
+      "proporcion": 20.65
+    },
+    {
+      "fuente": "clarin.com",
+      "noticias": 646,
+      "palabras": 796844,
+      "parrafos": 16758,
+      "palabras_promedio": 1233.5046,
+      "parrafos_promedio": 25.9412,
+      "proporcion": 15.59
+    }
+  ],
+  "por_mes_medio": [
+    {
+      "mes": "2024-11",
+      "fuente": "clarin.com",
+      "noticias": 24,
+      "proporcion": 12.83
+    },
+    {
+      "mes": "2024-11",
+      "fuente": "infobae.com",
+      "noticias": 90,
+      "proporcion": 48.13
+    },
+    {
+      "mes": "2024-11",
+      "fuente": "lanacion.com.ar",
+      "noticias": 40,
+      "proporcion": 21.39
+    },
+    {
+      "mes": "2024-11",
+      "fuente": "perfil.com",
+      "noticias": 33,
+      "proporcion": 17.65
+    },
+    {
+      "mes": "2024-12",
+      "fuente": "clarin.com",
+      "noticias": 20,
+      "proporcion": 13.42
+    },
+    {
+      "mes": "2024-12",
+      "fuente": "infobae.com",
+      "noticias": 61,
+      "proporcion": 40.94
+    },
+    {
+      "mes": "2024-12",
+      "fuente": "lanacion.com.ar",
+      "noticias": 38,
+      "proporcion": 25.5
+    },
+    {
+      "mes": "2024-12",
+      "fuente": "perfil.com",
+      "noticias": 30,
+      "proporcion": 20.13
+    },
+    {
+      "mes": "2025-01",
+      "fuente": "clarin.com",
+      "noticias": 13,
+      "proporcion": 13.98
+    },
+    {
+      "mes": "2025-01",
+      "fuente": "infobae.com",
+      "noticias": 40,
+      "proporcion": 43.01
+    },
+    {
+      "mes": "2025-01",
+      "fuente": "lanacion.com.ar",
+      "noticias": 23,
+      "proporcion": 24.73
+    },
+    {
+      "mes": "2025-01",
+      "fuente": "perfil.com",
+      "noticias": 17,
+      "proporcion": 18.28
+    },
+    {
+      "mes": "2025-02",
+      "fuente": "clarin.com",
+      "noticias": 24,
+      "proporcion": 13.56
+    },
+    {
+      "mes": "2025-02",
+      "fuente": "infobae.com",
+      "noticias": 87,
+      "proporcion": 49.15
+    },
+    {
+      "mes": "2025-02",
+      "fuente": "lanacion.com.ar",
+      "noticias": 45,
+      "proporcion": 25.42
+    },
+    {
+      "mes": "2025-02",
+      "fuente": "perfil.com",
+      "noticias": 21,
+      "proporcion": 11.86
+    },
+    {
+      "mes": "2025-03",
+      "fuente": "clarin.com",
+      "noticias": 7,
+      "proporcion": 14.58
+    },
+    {
+      "mes": "2025-03",
+      "fuente": "infobae.com",
+      "noticias": 21,
+      "proporcion": 43.75
+    },
+    {
+      "mes": "2025-03",
+      "fuente": "lanacion.com.ar",
+      "noticias": 12,
+      "proporcion": 25
+    },
+    {
+      "mes": "2025-03",
+      "fuente": "perfil.com",
+      "noticias": 8,
+      "proporcion": 16.67
+    },
+    {
+      "mes": "2025-04",
+      "fuente": "clarin.com",
+      "noticias": 30,
+      "proporcion": 16.3
+    },
+    {
+      "mes": "2025-04",
+      "fuente": "infobae.com",
+      "noticias": 84,
+      "proporcion": 45.65
+    },
+    {
+      "mes": "2025-04",
+      "fuente": "lanacion.com.ar",
+      "noticias": 35,
+      "proporcion": 19.02
+    },
+    {
+      "mes": "2025-04",
+      "fuente": "perfil.com",
+      "noticias": 35,
+      "proporcion": 19.02
+    },
+    {
+      "mes": "2025-05",
+      "fuente": "clarin.com",
+      "noticias": 33,
+      "proporcion": 14.47
+    },
+    {
+      "mes": "2025-05",
+      "fuente": "infobae.com",
+      "noticias": 113,
+      "proporcion": 49.56
+    },
+    {
+      "mes": "2025-05",
+      "fuente": "lanacion.com.ar",
+      "noticias": 55,
+      "proporcion": 24.12
+    },
+    {
+      "mes": "2025-05",
+      "fuente": "perfil.com",
+      "noticias": 27,
+      "proporcion": 11.84
+    },
+    {
+      "mes": "2025-06",
+      "fuente": "clarin.com",
+      "noticias": 26,
+      "proporcion": 16.05
+    },
+    {
+      "mes": "2025-06",
+      "fuente": "infobae.com",
+      "noticias": 66,
+      "proporcion": 40.74
+    },
+    {
+      "mes": "2025-06",
+      "fuente": "lanacion.com.ar",
+      "noticias": 50,
+      "proporcion": 30.86
+    },
+    {
+      "mes": "2025-06",
+      "fuente": "perfil.com",
+      "noticias": 20,
+      "proporcion": 12.35
+    },
+    {
+      "mes": "2025-07",
+      "fuente": "clarin.com",
+      "noticias": 22,
+      "proporcion": 15.49
+    },
+    {
+      "mes": "2025-07",
+      "fuente": "infobae.com",
+      "noticias": 49,
+      "proporcion": 34.51
+    },
+    {
+      "mes": "2025-07",
+      "fuente": "lanacion.com.ar",
+      "noticias": 41,
+      "proporcion": 28.87
+    },
+    {
+      "mes": "2025-07",
+      "fuente": "perfil.com",
+      "noticias": 30,
+      "proporcion": 21.13
+    },
+    {
+      "mes": "2025-08",
+      "fuente": "clarin.com",
+      "noticias": 24,
+      "proporcion": 16.67
+    },
+    {
+      "mes": "2025-08",
+      "fuente": "infobae.com",
+      "noticias": 53,
+      "proporcion": 36.81
+    },
+    {
+      "mes": "2025-08",
+      "fuente": "lanacion.com.ar",
+      "noticias": 48,
+      "proporcion": 33.33
+    },
+    {
+      "mes": "2025-08",
+      "fuente": "perfil.com",
+      "noticias": 19,
+      "proporcion": 13.19
+    },
+    {
+      "mes": "2025-09",
+      "fuente": "clarin.com",
+      "noticias": 22,
+      "proporcion": 11.76
+    },
+    {
+      "mes": "2025-09",
+      "fuente": "infobae.com",
+      "noticias": 73,
+      "proporcion": 39.04
+    },
+    {
+      "mes": "2025-09",
+      "fuente": "lanacion.com.ar",
+      "noticias": 46,
+      "proporcion": 24.6
+    },
+    {
+      "mes": "2025-09",
+      "fuente": "perfil.com",
+      "noticias": 46,
+      "proporcion": 24.6
+    },
+    {
+      "mes": "2025-10",
+      "fuente": "clarin.com",
+      "noticias": 21,
+      "proporcion": 10.94
+    },
+    {
+      "mes": "2025-10",
+      "fuente": "infobae.com",
+      "noticias": 76,
+      "proporcion": 39.58
+    },
+    {
+      "mes": "2025-10",
+      "fuente": "lanacion.com.ar",
+      "noticias": 53,
+      "proporcion": 27.6
+    },
+    {
+      "mes": "2025-10",
+      "fuente": "perfil.com",
+      "noticias": 42,
+      "proporcion": 21.88
+    },
+    {
+      "mes": "2025-11",
+      "fuente": "clarin.com",
+      "noticias": 21,
+      "proporcion": 16.8
+    },
+    {
+      "mes": "2025-11",
+      "fuente": "infobae.com",
+      "noticias": 37,
+      "proporcion": 29.6
+    },
+    {
+      "mes": "2025-11",
+      "fuente": "lanacion.com.ar",
+      "noticias": 36,
+      "proporcion": 28.8
+    },
+    {
+      "mes": "2025-11",
+      "fuente": "perfil.com",
+      "noticias": 31,
+      "proporcion": 24.8
+    },
+    {
+      "mes": "2025-12",
+      "fuente": "clarin.com",
+      "noticias": 21,
+      "proporcion": 13.91
+    },
+    {
+      "mes": "2025-12",
+      "fuente": "infobae.com",
+      "noticias": 48,
+      "proporcion": 31.79
+    },
+    {
+      "mes": "2025-12",
+      "fuente": "lanacion.com.ar",
+      "noticias": 45,
+      "proporcion": 29.8
+    },
+    {
+      "mes": "2025-12",
+      "fuente": "perfil.com",
+      "noticias": 37,
+      "proporcion": 24.5
+    },
+    {
+      "mes": "2026-01",
+      "fuente": "clarin.com",
+      "noticias": 14,
+      "proporcion": 14.14
+    },
+    {
+      "mes": "2026-01",
+      "fuente": "infobae.com",
+      "noticias": 44,
+      "proporcion": 44.44
+    },
+    {
+      "mes": "2026-01",
+      "fuente": "lanacion.com.ar",
+      "noticias": 21,
+      "proporcion": 21.21
+    },
+    {
+      "mes": "2026-01",
+      "fuente": "perfil.com",
+      "noticias": 20,
+      "proporcion": 20.2
+    },
+    {
+      "mes": "2026-02",
+      "fuente": "clarin.com",
+      "noticias": 21,
+      "proporcion": 14.48
+    },
+    {
+      "mes": "2026-02",
+      "fuente": "infobae.com",
+      "noticias": 51,
+      "proporcion": 35.17
+    },
+    {
+      "mes": "2026-02",
+      "fuente": "lanacion.com.ar",
+      "noticias": 41,
+      "proporcion": 28.28
+    },
+    {
+      "mes": "2026-02",
+      "fuente": "perfil.com",
+      "noticias": 32,
+      "proporcion": 22.07
+    },
+    {
+      "mes": "2026-03",
+      "fuente": "clarin.com",
+      "noticias": 25,
+      "proporcion": 16.45
+    },
+    {
+      "mes": "2026-03",
+      "fuente": "infobae.com",
+      "noticias": 49,
+      "proporcion": 32.24
+    },
+    {
+      "mes": "2026-03",
+      "fuente": "lanacion.com.ar",
+      "noticias": 28,
+      "proporcion": 18.42
+    },
+    {
+      "mes": "2026-03",
+      "fuente": "perfil.com",
+      "noticias": 50,
+      "proporcion": 32.89
+    },
+    {
+      "mes": "2026-04",
+      "fuente": "clarin.com",
+      "noticias": 38,
+      "proporcion": 16.52
+    },
+    {
+      "mes": "2026-04",
+      "fuente": "infobae.com",
+      "noticias": 110,
+      "proporcion": 47.83
+    },
+    {
+      "mes": "2026-04",
+      "fuente": "lanacion.com.ar",
+      "noticias": 32,
+      "proporcion": 13.91
+    },
+    {
+      "mes": "2026-04",
+      "fuente": "perfil.com",
+      "noticias": 50,
+      "proporcion": 21.74
+    },
+    {
+      "mes": "2026-05",
+      "fuente": "clarin.com",
+      "noticias": 35,
+      "proporcion": 15.84
+    },
+    {
+      "mes": "2026-05",
+      "fuente": "infobae.com",
+      "noticias": 103,
+      "proporcion": 46.61
+    },
+    {
+      "mes": "2026-05",
+      "fuente": "lanacion.com.ar",
+      "noticias": 37,
+      "proporcion": 16.74
+    },
+    {
+      "mes": "2026-05",
+      "fuente": "perfil.com",
+      "noticias": 46,
+      "proporcion": 20.81
+    },
+    {
+      "mes": "2026-06",
+      "fuente": "clarin.com",
+      "noticias": 41,
+      "proporcion": 18.55
+    },
+    {
+      "mes": "2026-06",
+      "fuente": "infobae.com",
+      "noticias": 83,
+      "proporcion": 37.56
+    },
+    {
+      "mes": "2026-06",
+      "fuente": "lanacion.com.ar",
+      "noticias": 47,
+      "proporcion": 21.27
+    },
+    {
+      "mes": "2026-06",
+      "fuente": "perfil.com",
+      "noticias": 50,
+      "proporcion": 22.62
+    },
+    {
+      "mes": "2026-07",
+      "fuente": "clarin.com",
+      "noticias": 30,
+      "proporcion": 12.88
+    },
+    {
+      "mes": "2026-07",
+      "fuente": "infobae.com",
+      "noticias": 100,
+      "proporcion": 42.92
+    },
+    {
+      "mes": "2026-07",
+      "fuente": "lanacion.com.ar",
+      "noticias": 51,
+      "proporcion": 21.89
+    },
+    {
+      "mes": "2026-07",
+      "fuente": "perfil.com",
+      "noticias": 52,
+      "proporcion": 22.32
+    },
+    {
+      "mes": "2026-08",
+      "fuente": "clarin.com",
+      "noticias": 40,
+      "proporcion": 17.54
+    },
+    {
+      "mes": "2026-08",
+      "fuente": "infobae.com",
+      "noticias": 95,
+      "proporcion": 41.67
+    },
+    {
+      "mes": "2026-08",
+      "fuente": "lanacion.com.ar",
+      "noticias": 44,
+      "proporcion": 19.3
+    },
+    {
+      "mes": "2026-08",
+      "fuente": "perfil.com",
+      "noticias": 49,
+      "proporcion": 21.49
+    },
+    {
+      "mes": "2026-09",
+      "fuente": "clarin.com",
+      "noticias": 54,
+      "proporcion": 24.55
+    },
+    {
+      "mes": "2026-09",
+      "fuente": "infobae.com",
+      "noticias": 78,
+      "proporcion": 35.45
+    },
+    {
+      "mes": "2026-09",
+      "fuente": "lanacion.com.ar",
+      "noticias": 40,
+      "proporcion": 18.18
+    },
+    {
+      "mes": "2026-09",
+      "fuente": "perfil.com",
+      "noticias": 48,
+      "proporcion": 21.82
+    },
+    {
+      "mes": "2026-10",
+      "fuente": "clarin.com",
+      "noticias": 40,
+      "proporcion": 17.62
+    },
+    {
+      "mes": "2026-10",
+      "fuente": "infobae.com",
+      "noticias": 91,
+      "proporcion": 40.09
+    },
+    {
+      "mes": "2026-10",
+      "fuente": "lanacion.com.ar",
+      "noticias": 33,
+      "proporcion": 14.54
+    },
+    {
+      "mes": "2026-10",
+      "fuente": "perfil.com",
+      "noticias": 63,
+      "proporcion": 27.75
+    }
+  ],
+  "por_mes_texto": [
+    {
+      "mes": "2024-11",
+      "noticias": 187,
+      "palabras": 218576,
+      "palabras_promedio": 1168.8556,
+      "parrafos": 3720,
+      "parrafos_promedio": 19.893
+    },
+    {
+      "mes": "2024-12",
+      "noticias": 149,
+      "palabras": 217627,
+      "palabras_promedio": 1460.5839,
+      "parrafos": 4074,
+      "parrafos_promedio": 27.3423
+    },
+    {
+      "mes": "2025-01",
+      "noticias": 93,
+      "palabras": 115986,
+      "palabras_promedio": 1247.1613,
+      "parrafos": 2010,
+      "parrafos_promedio": 21.6129
+    },
+    {
+      "mes": "2025-02",
+      "noticias": 177,
+      "palabras": 200991,
+      "palabras_promedio": 1135.5424,
+      "parrafos": 3739,
+      "parrafos_promedio": 21.1243
+    },
+    {
+      "mes": "2025-03",
+      "noticias": 48,
+      "palabras": 56179,
+      "palabras_promedio": 1170.3958,
+      "parrafos": 891,
+      "parrafos_promedio": 18.5625
+    },
+    {
+      "mes": "2025-04",
+      "noticias": 184,
+      "palabras": 211046,
+      "palabras_promedio": 1146.9891,
+      "parrafos": 3908,
+      "parrafos_promedio": 21.2391
+    },
+    {
+      "mes": "2025-05",
+      "noticias": 228,
+      "palabras": 247268,
+      "palabras_promedio": 1084.5088,
+      "parrafos": 4615,
+      "parrafos_promedio": 20.2412
+    },
+    {
+      "mes": "2025-06",
+      "noticias": 162,
+      "palabras": 164110,
+      "palabras_promedio": 1013.0247,
+      "parrafos": 2997,
+      "parrafos_promedio": 18.5
+    },
+    {
+      "mes": "2025-07",
+      "noticias": 142,
+      "palabras": 172785,
+      "palabras_promedio": 1216.7958,
+      "parrafos": 3027,
+      "parrafos_promedio": 21.3169
+    },
+    {
+      "mes": "2025-08",
+      "noticias": 144,
+      "palabras": 184198,
+      "palabras_promedio": 1279.1528,
+      "parrafos": 3313,
+      "parrafos_promedio": 23.0069
+    },
+    {
+      "mes": "2025-09",
+      "noticias": 187,
+      "palabras": 221954,
+      "palabras_promedio": 1186.9198,
+      "parrafos": 4090,
+      "parrafos_promedio": 21.8717
+    },
+    {
+      "mes": "2025-10",
+      "noticias": 192,
+      "palabras": 237232,
+      "palabras_promedio": 1235.5833,
+      "parrafos": 4249,
+      "parrafos_promedio": 22.1302
+    },
+    {
+      "mes": "2025-11",
+      "noticias": 125,
+      "palabras": 172201,
+      "palabras_promedio": 1377.608,
+      "parrafos": 2674,
+      "parrafos_promedio": 21.392
+    },
+    {
+      "mes": "2025-12",
+      "noticias": 151,
+      "palabras": 206248,
+      "palabras_promedio": 1365.8808,
+      "parrafos": 3540,
+      "parrafos_promedio": 23.4437
+    },
+    {
+      "mes": "2026-01",
+      "noticias": 99,
+      "palabras": 117571,
+      "palabras_promedio": 1187.5859,
+      "parrafos": 2129,
+      "parrafos_promedio": 21.5051
+    },
+    {
+      "mes": "2026-02",
+      "noticias": 145,
+      "palabras": 181727,
+      "palabras_promedio": 1253.2897,
+      "parrafos": 3227,
+      "parrafos_promedio": 22.2552
+    },
+    {
+      "mes": "2026-03",
+      "noticias": 152,
+      "palabras": 178011,
+      "palabras_promedio": 1171.125,
+      "parrafos": 3130,
+      "parrafos_promedio": 20.5921
+    },
+    {
+      "mes": "2026-04",
+      "noticias": 230,
+      "palabras": 251694,
+      "palabras_promedio": 1094.3217,
+      "parrafos": 5004,
+      "parrafos_promedio": 21.7565
+    },
+    {
+      "mes": "2026-05",
+      "noticias": 221,
+      "palabras": 250538,
+      "palabras_promedio": 1133.6561,
+      "parrafos": 4340,
+      "parrafos_promedio": 19.638
+    },
+    {
+      "mes": "2026-06",
+      "noticias": 221,
+      "palabras": 306257,
+      "palabras_promedio": 1385.7783,
+      "parrafos": 5584,
+      "parrafos_promedio": 25.267
+    },
+    {
+      "mes": "2026-07",
+      "noticias": 233,
+      "palabras": 298218,
+      "palabras_promedio": 1279.9056,
+      "parrafos": 5443,
+      "parrafos_promedio": 23.3605
+    },
+    {
+      "mes": "2026-08",
+      "noticias": 228,
+      "palabras": 291034,
+      "palabras_promedio": 1276.4649,
+      "parrafos": 5266,
+      "parrafos_promedio": 23.0965
+    },
+    {
+      "mes": "2026-09",
+      "noticias": 220,
+      "palabras": 286630,
+      "palabras_promedio": 1302.8636,
+      "parrafos": 4678,
+      "parrafos_promedio": 21.2636
+    },
+    {
+      "mes": "2026-10",
+      "noticias": 227,
+      "palabras": 293683,
+      "palabras_promedio": 1293.7577,
+      "parrafos": 5447,
+      "parrafos_promedio": 23.9956
+    }
+  ]
+}

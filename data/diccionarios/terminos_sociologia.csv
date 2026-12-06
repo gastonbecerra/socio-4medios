@@ -1,0 +1,5 @@
+categoria,patron
+sociologia,"\bsociolog(?:ía|ia)s?\b"
+persona_sociologo,"\bsoci[óo]logos?\b"
+persona_sociologa,"\bsoci[óo]logas?\b"
+adjetivo_sociologico,"\bsociológic[oa]s?\b|\bsociologic[oa]s?\b"

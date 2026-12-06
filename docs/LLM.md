@@ -2,51 +2,82 @@
 
 ## Estado
 
-La anotación con LLM está **en fase de pruebas**. Todavía no existe un piloto
-metodológico cerrado ni resultados publicables. Sus salidas reales no modifican
-las métricas base ni se presentan como resultados en la interfaz. El prototipo
-puede incluir pantallas con datos sintéticos para probar la narrativa y la
-composición visual; esas pantallas deben estar rotuladas como demostrativas.
+La anotación con LLM está fuera del pipeline actual y continúa en fase de
+prueba técnica. Todavía no existe un piloto metodológico cerrado ni resultados
+publicables.
 
-Las pruebas exploran si dos modelos pueden codificar de forma reproducible:
+Las salidas futuras no deben modificar las métricas básicas ni las menciones
+léxicas. La capa LLM será una dimensión analítica independiente.
 
-- tema de la noticia;
-- referencias explícitas a sociología;
-- centralidad o tipo de mención;
-- rol de personas;
+## Posibles dimensiones
+
+El piloto podría explorar:
+
+- centralidad de la referencia a la sociología;
+- rol de una persona mencionada;
+- tipo de aparición;
+- tema o función de la referencia;
 - evidencia textual.
 
-## Reglas
+Estas dimensiones requieren un codebook explícito y no deben inferirse
+automáticamente a partir del acuerdo entre modelos.
 
-- usar únicamente documentos válidos preparados;
-- enviar el mismo texto, instrucciones y esquema a los dos modelos;
-- exigir JSON estructurado;
+## Reglas del futuro piloto
+
+- usar el texto del corpus local;
+- enviar las mismas instrucciones y esquema a todos los modelos;
+- exigir una salida estructurada;
 - conservar evidencia literal;
-- registrar respuestas inválidas y desacuerdos;
+- registrar respuestas inválidas;
+- registrar desacuerdos;
 - no resolver diferencias automáticamente;
-- no inferir que una persona es socióloga sin evidencia textual;
-- no guardar claves API en resultados.
+- no inferir identidades sin evidencia textual;
+- no guardar claves API ni datos sensibles.
 
-El acuerdo entre modelos no equivale a validez. Antes de ampliar la escala hay
-que decidir el codebook, revisar manualmente una muestra y congelar el prompt.
+El acuerdo entre modelos no equivale a validez. Debe existir revisión manual
+antes de procesar el corpus completo.
 
-## Artefactos
+## Prompts
 
-- `docs/prompts/anotacion_v2.md`: versión histórica de prueba;
-- `docs/prompts/anotacion_v3.md`: versión actualmente preparada;
-- `src/06_seleccionar_muestra_llm.R`: selección reproducible de casos;
-- `src/07_anotar_llm.R`: ejecución con dos modelos;
-- `src/08_informe_llm.R`: informe de una ejecución de prueba.
+Los prompts versionados se guardan en:
 
-Las tablas existentes deben identificarse por el esquema con el que fueron
-generadas. No se mezclan esquemas ni corridas de prueba.
+```text
+docs/prompts/
+```
 
-## Próximo criterio de avance
+Cada prompt debe documentar:
 
-No procesar el corpus completo hasta contar con:
+- propósito;
+- versión;
+- variables de entrada;
+- esquema de salida;
+- instrucciones;
+- ejemplos;
+- criterios de revisión.
+
+Las versiones actuales son antecedentes de prueba técnica. No implican que el
+codebook esté aprobado.
+
+## Datos futuros
+
+Si el piloto avanza, sus datos derivados deberán guardarse en `data/`, por
+ejemplo:
+
+```text
+data/llm/
+├── muestra.csv
+├── anotaciones.csv
+└── coherencia.csv
+```
+
+No se guardarán respuestas con claves, credenciales ni información sensible.
+
+## Condiciones para avanzar
 
 1. codebook aceptado;
 2. prompt congelado;
 3. muestra pequeña revisada manualmente;
-4. validación de evidencia literal;
-5. criterio explícito para tratar desacuerdos.
+4. evidencia textual validada;
+5. criterio explícito para desacuerdos;
+6. esquema de datos documentado;
+7. separación entre resultados experimentales y resultados públicos.
