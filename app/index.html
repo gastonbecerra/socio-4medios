@@ -429,7 +429,7 @@
 
       return `<section class="story">
         <div class="eyebrow">Menciones específicas</div>
-        <h2>Sociólogo es la forma más representada</h2>
+        <h2>"Sociólogo" es la forma más representada</h2>
         <div class="panel">${rows}</div>
         ${navigation()}
       </section>`;
@@ -616,7 +616,7 @@
         return `<section class="story">
           ${status("Búsqueda de autores clásicos todavía no ejecutada")}
           <div class="eyebrow">Una pregunta para recorrer el corpus</div>
-          <h2>¿Qué autor clásico aparece más?</h2>
+          <h2>¿Qué autor clásico o contemporáneo aparece más?</h2>
           <p class="lead">Esta pantalla se activará cuando se ejecute la búsqueda
             del diccionario sobre el corpus completo.</p>
           ${navigation()}
@@ -638,7 +638,7 @@
       }).join("");
       return `<section class="story">
         <div class="eyebrow">Una pregunta para recorrer el corpus</div>
-        <h2>¿Qué autor clásico aparece más?</h2>
+        <h2>¿Qué autor clásico o contemporáneo aparece más?</h2>
         <p class="lead">Elegí una opción y después vemos el resultado del conteo
           sobre el corpus completo.</p>
         <div class="choice-grid">${choices}</div>
@@ -842,15 +842,33 @@
     function aboutScreen() {
       return `<section class="story">
         <div class="eyebrow">Sobre este proyecto</div>
-        <h2>Una exploración reproducible</h2>
-        <p class="lead">Noticias y referencias a la Sociología en cuatro medios
-          argentinos entre noviembre de 2024 y octubre de 2026.</p>
-        <div class="future">
-          <p><b>Corpus:</b> 4.145 noticias, cuatro medios y 24 meses.</p>
-          <p><b>STM:</b> modelo exploratorio ajustado localmente.</p>
-          <p><b>LLM:</b> análisis de una submuestra, separado de las métricas
-            generales del corpus.</p>
-          <p><b>Proyecto:</b> Recursos Sociológicos · Universidad de Flores.</p>
+        <h2>Sociología en los medios</h2>
+        <p class="lead">Análisis de noticias de cuatro medios digitales argentinos que incluyen menciones a la Sociología.</p>
+
+        <p><b>Proyecto:</b>
+          Sociólogo/as en tecnologías digitales. Trayectorias, jurisdicciones e identidades. <br />
+          Licenciatura en Sociología, Universidad de Flores (UFLO), Argentina.</p>
+        <p><b>Contacto:</b>
+          <a href="mailto:gaston.becerra@uflouniversidad.edu.ar">
+            gaston.becerra@uflouniversidad.edu.ar
+          </a></p>
+
+        <p>Repositorio de Recursos Sociológicos abiertos:
+          <a href="https://www.recursossociologicos.ar" target="_blank"
+            rel="noopener">recursossociologicos.ar</a></p>
+
+            <div>
+              <h3>Corpus</h3>
+          <p>El criterio de búsqueda fue <code>Sociolog*</code>, que alcanza las
+            formas Sociología, Sociólogo/a y Sociológico/a.</p>
+            <ul>
+              <li>4.145 documentos;</li>
+              <li>4 medios: Infobae, Perfil, La Nación y Clarín.</li>
+            </ul>
+            
+            <p><b>Información metodológica:</b>
+              <a href="https://github.com/gastonbecerra/socio-medios-wrapped/blob/master/METODOLOGIA.md"
+                target="_blank" rel="noopener">ver metodología en el repositorio</a></p>
         </div>
         ${navigation()}
       </section>`;
@@ -860,8 +878,8 @@
       const screens = [
         cover,
         corpusScreen,
-        mentionsScreen,
         presenceScreen,
+        mentionsScreen,
         topicsScreen,
          peopleRolesScreen,
          () => llmScreen(
@@ -887,7 +905,7 @@
       if (event.key === "ArrowLeft") move(-1);
     });
 
-    fetch(dataUrl)
+    fetch(dataUrl, { cache: "no-store" })
       .then(response => {
         if (!response.ok) throw new Error("No se pudo cargar app_data.json");
         return response.json();

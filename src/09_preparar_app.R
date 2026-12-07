@@ -133,6 +133,14 @@ normalize_institution_name <- function(value) {
     "universidad de buenos aires (uba)"
   )) {
     "Universidad de Buenos Aires (UBA)"
+  } else if (key %in% c("conicet", "conicet ")) {
+    "CONICET"
+  } else if (key %in% c(
+    "uca",
+    "universidad católica argentina",
+    "universidad católica argentina (uca)"
+  )) {
+    "Universidad Católica Argentina (UCA)"
   } else {
     value
   }

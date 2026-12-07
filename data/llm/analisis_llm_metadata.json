@@ -5,10 +5,10 @@
   "prompt_version": "anotacion_llm_v3",
   "limite_solicitudes": 3,
   "modo_muestra": "random",
-  "semilla_muestra": 20261210,
-  "solicitudes_enviadas": 415,
+  "semilla_muestra": 20261214,
+  "solicitudes_enviadas": 1244,
   "solicitudes_ejecutadas": 3,
-  "respuestas_recibidas": 415,
+  "respuestas_recibidas": 1244,
   "respuestas_con_error": 0,
   "muestra": "data/llm/muestra_actual.csv"
 }
