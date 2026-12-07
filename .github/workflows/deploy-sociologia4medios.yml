@@ -34,6 +34,8 @@ jobs:
             pages-site/sociologia4medios/index.html
           cp data/app/app_data.json \
             pages-site/sociologia4medios/data/app/app_data.json
+          cp app/social-preview.png \
+            pages-site/sociologia4medios/social-preview.png
 
       - name: Publicar en gh-pages
         shell: bash
