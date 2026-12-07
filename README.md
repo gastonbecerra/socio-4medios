@@ -50,26 +50,37 @@ Ejecutar desde la raíz del proyecto:
 Rscript src/00_explorar_corpus.R
 Rscript src/01_metricas_basicas.R
 Rscript src/02_menciones.R
+Rscript src/04_analisis_stm.R
+Rscript src/07_analisis_llm.R
+Rscript src/08_validar_anotaciones_llm.R
+Rscript src/09_preparar_app.R
 ```
 
-`00_explorar_corpus.R` solo muestra análisis en consola.
+`00_explorar_corpus.R` solo muestra análisis en consola. Los scripts 01–04
+generan análisis reproducibles; el 09 combina los resultados para la app.
 
-Los scripts 01 y 02 escriben:
+Los resultados principales se escriben en:
 
 ```text
 data/analisis/metricas_basicas.json
 data/analisis/menciones.json
+data/analisis/stm/
+data/analisis/llm.json
+data/analisis/stm.json
+data/app/app_data.json
 ```
 
-STM y LLM están fuera del pipeline actual.
+El STM se ajusta localmente como análisis exploratorio. `src/05_explorar_stm.R`
+abre una aplicación Shiny para revisar noticias representativas y guardar
+etiquetas de trabajo. LLM permanece fuera del análisis.
 
 ## Aplicación
 
-La aplicación será un sitio estático en `app/`. Su nombre público es:
+La aplicación es un sitio estático en `app/`. Su nombre público es:
 
 > **Sociología en los medios**
 
-El JSON agregado que consumirá la aplicación se generará posteriormente en:
+El JSON agregado que consume la aplicación se genera en:
 
 ```text
 data/app/app_data.json
@@ -82,9 +93,9 @@ deberá servirse mediante HTTP, no abrirse directamente con `file://`.
 
 - `docs/METODOLOGIA.md`: corpus, filtros, unidades y pipeline.
 - `docs/VISUALIZACIONES.md`: pantallas, métricas y contrato visual.
-- `docs/LLM.md`: estado y condiciones de un futuro piloto LLM.
+- `src/anotacion_llm.md`: prompt activo y condiciones del análisis LLM.
 - `docs/DEPLOY.md`: ejecución local y despliegue estático.
-- `docs/prompts/`: prompts versionados para futuras pruebas.
+- `src/anotacion_llm.md`: prompt activo para el análisis LLM.
 
 ## Reglas
 
@@ -92,6 +103,6 @@ deberá servirse mediante HTTP, no abrirse directamente con `file://`.
 - Los JSON derivados se regeneran mediante scripts R.
 - Los resultados analíticos no se mezclan con el corpus crudo.
 - Las métricas deben indicar su unidad y denominador.
-- STM y LLM no se presentan como resultados hasta contar con un diseño
-  metodológico revisado.
+- El STM se presenta únicamente como exploratorio; el LLM no se presenta como
+  resultado porque todavía no fue ejecutado.
 - No se guardan claves API, credenciales ni datos sensibles en el repositorio.

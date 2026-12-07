@@ -1,187 +1,275 @@
-# Ajuste y resumen del modelo STM de una edición.
+# Ajuste local del modelo STM sobre documentos completos.
 #
 # Ejecutar desde la raíz del proyecto:
 #   Rscript src/04_analisis_stm.R
 #
-# A diferencia de los scripts de visualización, este script SÍ ajusta el
-# modelo. Usa los párrafos y la configuración del proyecto fuente, guarda allí
-# las salidas del modelo y luego genera un informe local para la edición.
+# Este script no depende de diarios-sociologia ni de archivos de párrafos.
+# Cada noticia es un documento. Antes de modelar, elimina del texto las formas
+# léxicas de Sociología para que el modelo no se organice por la palabra
+# buscada sino por el contexto temático de cada noticia.
 #
-# Después de ejecutarlo hay que volver a ejecutar:
-#   Rscript src/02_preparar_documentos.R
-# porque ese script incorpora las nuevas asignaciones STM al snapshot local.
+# El script no realiza llamadas externas.
 
 suppressPackageStartupMessages({
   library(dplyr)
   library(jsonlite)
+  library(quanteda)
   library(readr)
+  library(stm)
   library(stringr)
+  library(tibble)
+  library(tidytext)
 })
 
 root <- getwd()
-year <- as.integer(Sys.getenv("WRAPPED_YEAR", "2026"))
-model_id <- Sys.getenv("WRAPPED_TOPIC_MODEL", "sin_parrafos_mencion")
-source_root <- Sys.getenv(
-  "WRAPPED_SOURCE_PATH",
-  unset = file.path("..", "diarios-sociologia")
+corpus_path <- file.path(
+  root,
+  "data",
+  "raw",
+  "corpus_4medios_2024-2026.csv"
+)
+output_dir <- file.path(root, "data", "analisis", "stm")
+output_json <- file.path(root, "data", "analisis", "stm.json")
+
+if (!file.exists(corpus_path)) {
+  stop("No existe el corpus: ", corpus_path, call. = FALSE)
+}
+
+# Parámetros del modelo.
+k <- 15
+seed <- 123
+min_palabras_doc <- 100
+min_term_chars <- 4
+
+# Esta expresión cubre:
+# sociología, sociologia, sociólogo/sociólogos,
+# socióloga/sociólogas, sociológico/a/os/as.
+# Se eliminan las palabras, pero se conserva el resto del texto.
+patron_sociologia <- paste0(
+  "\\bsoci[oó]log(",
+  "ía|ia|o|os|a|as|ic[oa]s?",
+  ")\\b"
 )
 
-fail <- function(...) {
-  stop(paste0(...), call. = FALSE)
-}
-
-if (is.na(year)) {
-  fail("WRAPPED_YEAR debe ser un año válido.")
-}
-
-config_path <- file.path(source_root, "config.R")
-model_function_path <- file.path(source_root, "R", "topic_model.R")
-
-if (!file.exists(config_path)) {
-  fail("No existe la configuración del proyecto fuente: ", config_path)
-}
-if (!file.exists(model_function_path)) {
-  fail("No existe la función STM del proyecto fuente: ", model_function_path)
-}
-
-# La configuración y la función se ejecutan desde el proyecto fuente para
-# conservar exactamente sus stopwords, semilla, K y reglas de modelado.
-source(config_path, local = .GlobalEnv)
-source(model_function_path, local = .GlobalEnv)
-
-# config.R usa rutas relativas al directorio de trabajo del proyecto fuente.
-# Como este script se ejecuta desde socio-medios-wrapped, las convertimos a
-# rutas absolutas para no depender del directorio de ejecución.
-OUTPUT_DIR <- file.path(source_root, OUTPUT_DIR)
-
-if (!model_id %in% names(MODELOS_STM)) {
-  fail(
-    "WRAPPED_TOPIC_MODEL no está definido en MODELOS_STM: ",
-    model_id
-  )
-}
-
-model_config <- MODELOS_STM[[model_id]]
-parrafos_path <- file.path(OUTPUT_DIR, "parrafos.csv")
-parrafos_filtrados_path <- file.path(OUTPUT_DIR, "parrafos_filtrados.csv")
-model_output_dir <- file.path(
-  OUTPUT_DIR,
-  model_config$directorio
+stopwords_custom <- c(
+  "año", "años", "día", "días", "puede", "pueden", "hay", "vez",
+  "bien", "mal", "así", "dos", "tres", "cada", "mismo", "mucho",
+  "poco", "todo", "solo", "sino", "después", "antes", "durante",
+  "entre", "sobre", "según", "donde", "cuando", "porque", "aunque",
+  "como", "cómo", "ser", "estar", "haber", "tener", "hacer", "decir",
+  "poder", "deber", "creer", "hablar", "llevar", "dejar", "seguir",
+  "encontrar", "llamar", "pasar", "empezar", "salir", "volver",
+  "tomar", "conocer", "vivir", "sentir", "tratar", "mirar", "nota",
+  "informe", "segundo", "primero", "nuevo", "nueva", "parte", "forma",
+  "manera", "caso", "tipo", "lado", "frente", "menos", "más", "aún",
+  "sólo", "solo", "infobae", "clarín", "clarin", "nación", "nacion",
+  "perfil"
 )
 
-if (!file.exists(parrafos_path)) {
-  fail("No existe el corpus de párrafos: ", parrafos_path)
-}
-if (!file.exists(parrafos_filtrados_path)) {
-  fail("No existe el corpus filtrado: ", parrafos_filtrados_path)
-}
+stopwords_es <- unique(c(
+  quanteda::stopwords("spanish"),
+  stopwords_custom
+))
 
-ajustar_stm(
-  parrafos_path = parrafos_path,
-  parrafos_filtrados_path = parrafos_filtrados_path,
-  output_dir = model_output_dir,
-  k = TOPIC_MODEL_K,
-  seed = TOPIC_MODEL_SEED,
-  stopwords_custom = TOPIC_STOPWORDS,
-  excluir_parrafos_mencion = model_config$excluir_parrafos_mencion
-)
-
-assignments_path <- file.path(model_output_dir, "documentos_topicos.csv")
-terms_path <- file.path(model_output_dir, "topicos.csv")
-labels_path <- file.path(model_output_dir, "topicos_labels.csv")
-
-required_outputs <- c(assignments_path, terms_path, labels_path)
-if (any(!file.exists(required_outputs))) {
-  fail(
-    "El ajuste STM no produjo todas las salidas requeridas:\n- ",
-    paste(required_outputs[!file.exists(required_outputs)], collapse = "\n- ")
-  )
-}
-
-assignments <- read_csv(assignments_path, show_col_types = FALSE)
-terms <- read_csv(terms_path, show_col_types = FALSE)
-
-required_assignments <- c(
-  "id_url", "topic_dominante", "label_topic_dominante"
-)
-required_terms <- c("topic", "term", "beta")
-
-missing_assignments <- setdiff(required_assignments, names(assignments))
-missing_terms <- setdiff(required_terms, names(terms))
-
-if (length(missing_assignments) > 0) {
-  fail(
-    "Faltan columnas en documentos_topicos.csv: ",
-    paste(missing_assignments, collapse = ", ")
-  )
-}
-if (length(missing_terms) > 0) {
-  fail(
-    "Faltan columnas en topicos.csv: ",
-    paste(missing_terms, collapse = ", ")
-  )
-}
-
-terms <- terms %>%
+# 1. Leer una fila completa por noticia.
+corpus <- read_csv(corpus_path, show_col_types = FALSE) %>%
   transmute(
-    topic = as.integer(topic),
-    term = as.character(term),
-    beta = as.numeric(beta)
+    id_url = as.character(id_url),
+    fuente = as.character(fuente),
+    fecha = as.Date(fecha),
+    titulo = coalesce(as.character(titulo), ""),
+    url = coalesce(as.character(url), ""),
+    texto = coalesce(as.character(texto), "")
   ) %>%
-  filter(!is.na(topic), !is.na(term), nzchar(term), !is.na(beta)) %>%
+  mutate(
+    texto_original = str_squish(paste(titulo, texto)),
+    texto_modelado = texto_original %>%
+      str_replace_all(
+        regex(patron_sociologia, ignore_case = TRUE),
+        " "
+      ) %>%
+      str_squish(),
+    n_palabras_original = str_count(texto_original, "\\S+"),
+    n_palabras_modelado = str_count(texto_modelado, "\\S+")
+  ) %>%
+  filter(n_palabras_modelado >= min_palabras_doc)
+
+if (nrow(corpus) < 20) {
+  stop("Hay menos de 20 documentos utilizables para STM.", call. = FALSE)
+}
+
+# 2. Crear el corpus y quitar puntuación, símbolos y números.
+corpus_q <- quanteda::corpus(
+  corpus$texto_modelado,
+  docvars = corpus %>% select(id_url, fuente, fecha)
+)
+docnames(corpus_q) <- corpus$id_url
+
+tokens_q <- quanteda::tokens(
+  corpus_q,
+  remove_punct = TRUE,
+  remove_symbols = TRUE,
+  remove_numbers = TRUE
+) %>%
+  quanteda::tokens_remove(stopwords_es) %>%
+  quanteda::tokens_select(min_nchar = min_term_chars)
+
+dfm_q <- quanteda::dfm(tokens_q)
+
+# 3. Conservar términos presentes en al menos 2% y como máximo 80% de los
+# documentos. Esto reduce ruido y términos excesivamente generales.
+min_count <- max(2, floor(ndoc(dfm_q) * 0.02))
+max_count <- floor(ndoc(dfm_q) * 0.80)
+
+dfm_q <- quanteda::dfm_trim(
+  dfm_q,
+  min_docfreq = min_count,
+  max_docfreq = max_count,
+  docfreq_type = "count"
+)
+
+docs_con_tokens <- which(rowSums(dfm_q) > 0)
+dfm_q <- dfm_q[docs_con_tokens, ]
+corpus_modelo <- corpus[match(docnames(dfm_q), corpus$id_url), ]
+
+if (ndoc(dfm_q) < 20) {
+  stop("Hay menos de 20 documentos con términos utilizables.", call. = FALSE)
+}
+
+if (k >= ndoc(dfm_q)) {
+  k <- ndoc(dfm_q) - 1
+}
+
+# 4. Convertir la matriz al formato requerido por STM y ajustar el modelo.
+stm_docs <- quanteda::convert(dfm_q, to = "stm")
+
+set.seed(seed)
+modelo <- stm::stm(
+  documents = stm_docs$documents,
+  vocab = stm_docs$vocab,
+  K = k,
+  init.type = "Spectral",
+  seed = seed,
+  verbose = TRUE
+)
+
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+saveRDS(modelo, file.path(output_dir, "modelo_stm.rds"))
+
+# 5. Extraer proporciones por documento.
+theta <- as_tibble(modelo$theta, .name_repair = "minimal")
+names(theta) <- paste0("topic_", seq_len(k))
+theta$id_url <- docnames(dfm_q)
+
+topic_cols <- paste0("topic_", seq_len(k))
+
+# 6. Extraer términos principales de cada tópico.
+beta <- tidy(modelo, matrix = "beta") %>%
+  mutate(topic = as.integer(topic)) %>%
   arrange(topic, desc(beta), term)
 
-top_terms <- terms %>%
+topicos <- beta %>%
   group_by(topic) %>%
-  slice_head(n = 5) %>%
+  slice_head(n = 20) %>%
   ungroup()
 
-terms_by_topic <- top_terms %>%
+labels <- topicos %>%
   group_by(topic) %>%
   summarise(
-    terms_5 = paste(term, collapse = ", "),
+    label = paste(head(term, 3), collapse = ", "),
+    terms_5 = paste(head(term, 5), collapse = ", "),
     .groups = "drop"
   )
 
-with_topic <- assignments %>%
-  filter(!is.na(topic_dominante))
+# 7. Asignar un tópico dominante a cada noticia.
+documentos_topicos <- corpus_modelo %>%
+  select(
+    id_url, fuente, fecha, titulo, url, texto,
+    n_palabras_original, n_palabras_modelado
+  ) %>%
+  inner_join(theta, by = "id_url") %>%
+  mutate(
+    topic_dominante = max.col(as.matrix(across(all_of(topic_cols)))),
+    peso_dominante = apply(
+      as.matrix(across(all_of(topic_cols))),
+      1,
+      max
+    )
+  ) %>%
+  left_join(labels, by = c("topic_dominante" = "topic"))
 
-topics <- with_topic %>%
+dominant <- documentos_topicos %>%
   count(
-    topic = as.integer(topic_dominante),
-    label = as.character(label_topic_dominante),
+    topic = topic_dominante,
+    label,
+    terms_5,
     name = "noticias"
   ) %>%
-  mutate(porcentaje = round(100 * noticias / sum(noticias), 2)) %>%
-  left_join(terms_by_topic, by = "topic") %>%
+  mutate(
+    porcentaje = round(100 * noticias / sum(noticias), 2)
+  ) %>%
   arrange(desc(noticias), topic)
 
-as_records <- function(data) {
-  lapply(seq_len(nrow(data)), function(i) as.list(data[i, ]))
-}
+# 8. Seleccionar noticias representativas para la revisión humana.
+# Se guardan las 20 noticias con mayor peso de cada tópico, no solamente las
+# noticias cuyo tópico sea dominante.
+representativos <- bind_rows(lapply(seq_len(k), function(topic) {
+  topic_col <- topic_cols[[topic]]
 
-result <- list(
-  edition_year = year,
-  model = model_id,
-  unit = "documento",
-  denominator = nrow(with_topic),
-  documentos_sin_topic = nrow(assignments) - nrow(with_topic),
-  model_output_dir = model_output_dir,
-  dominant_topics = as_records(topics),
-  topic_terms = as_records(top_terms)
+  documentos_topicos %>%
+    arrange(desc(.data[[topic_col]])) %>%
+    slice_head(n = 20) %>%
+    transmute(
+      topic = topic,
+      rank = row_number(),
+      peso_topic = .data[[topic_col]],
+      id_url,
+      fuente,
+      fecha,
+      titulo,
+      url,
+      texto,
+      topic_dominante,
+      peso_dominante
+    )
+})) %>%
+  left_join(labels, by = "topic")
+
+# 9. Escribir salidas derivadas.
+write_csv(
+  documentos_topicos,
+  file.path(output_dir, "documentos_topicos.csv")
+)
+write_csv(
+  representativos,
+  file.path(output_dir, "documentos_representativos.csv")
+)
+write_csv(topicos, file.path(output_dir, "topicos.csv"))
+write_csv(labels, file.path(output_dir, "topicos_labels.csv"))
+
+stm_result <- list(
+  corpus = "corpus_4medios_2024-2026",
+  model = "STM local sobre documentos completos",
+  k = k,
+  seed = seed,
+  input = "data/raw/corpus_4medios_2024-2026.csv",
+  preprocessing = list(
+    unidad = "noticia completa",
+    texto = "título y texto",
+    formas_eliminadas = "sociología, sociologia, sociólogo, socióloga, sociológico/a",
+    párrafos = "no se separan"
+  ),
+  documentos_corpus = nrow(corpus),
+  documentos_modelo = nrow(documentos_topicos),
+  dominant = dominant,
+  topic_terms = topicos,
+  representativos = "data/analisis/stm/documentos_representativos.csv"
 )
 
-output_dir <- file.path(root, "informes")
-dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
-output <- file.path(output_dir, paste0("analisis_stm_", year, ".json"))
-
-writeLines(
-  toJSON(result, pretty = TRUE, auto_unbox = TRUE, na = "null"),
-  output,
-  useBytes = TRUE
+write_json(
+  stm_result,
+  output_json,
+  pretty = TRUE,
+  auto_unbox = TRUE,
+  na = "null"
 )
-
-invisible(fromJSON(output))
-cat("Modelo STM ajustado.\n")
-cat("Salida del modelo:", model_output_dir, "\n")
-cat("Informe STM:", output, "\n")

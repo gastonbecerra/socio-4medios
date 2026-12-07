@@ -2,133 +2,80 @@
 
 ## Producto
 
-La aplicación será una experiencia web estática titulada:
+La aplicación es una experiencia web estática titulada:
 
 > **Sociología en los medios**
 
-El directorio activo de la aplicación es:
-
-```text
-app/
-```
-
-El JSON agregado que consumirá la interfaz se guardará en:
+El código activo está en `app/`. El JSON que consume la interfaz es:
 
 ```text
 data/app/app_data.json
 ```
 
-La interfaz no leerá el CSV directamente. Los scripts R prepararán los
-agregados y la aplicación solo presentará esos datos.
+La aplicación no lee el CSV directamente.
 
-## Principios de presentación
+## Pantallas
 
-- indicar siempre el período analizado;
-- indicar la unidad de cada cifra;
-- indicar el denominador de los porcentajes;
-- distinguir cantidad de noticias de cantidad de apariciones;
-- no presentar un ranking como medida de importancia objetiva;
-- identificar como exploratorios los resultados STM;
-- identificar como provisionales los resultados LLM;
-- no mostrar datos sintéticos como si fueran resultados.
+La versión actual contiene 10 pantallas narrativas:
 
-## Pantallas iniciales
+1. **Apertura**: título, corpus y período.
+2. **El corpus en cifras**: noticias, palabras, menciones, párrafos y
+   composición por medio.
+3. **Sociólogo es la forma más representada**: formas léxicas y apariciones.
+4. **Una presencia estable en los medios**: heatmap de noticias por año y mes.
+5. **La Sociología habla de muchos temas**: tópicos dominantes del STM.
+6. **Hay muchas voces y roles en la Sociología**: personas y roles del análisis
+   LLM.
+7. **Instituciones vinculadas con la Sociología**: frecuencias del análisis LLM.
+8. **¿Qué autor clásico aparece más?**: interacción ficticia.
+9. **Autores clásicos con mayor presencia**: resultados ficticios, diccionario
+    pendiente.
+10. **Sobre este proyecto**: alcance, corpus y estado de las capas.
 
-### 1. Apertura
+La pantalla 5 usa los resultados del STM local. Las pantallas 6–8 muestran
+resultados LLM y señalan la cantidad de documentos válidos de la submuestra.
+Mientras no exista `data/analisis/llm.json`, muestran que el análisis todavía
+no está disponible.
 
-Presentación del proyecto, corpus y período:
+## Fuentes de datos
 
-```text
-noviembre de 2024 – octubre de 2026
-```
+| Capa | Fuente | Estado |
+|---|---|---|
+| Métricas básicas | `data/analisis/metricas_basicas.json` | real |
+| Menciones léxicas | `data/analisis/menciones.json` | real según reglas léxicas |
+| STM | `data/analisis/stm.json` | exploratorio |
+| Diccionarios de entidades | futuros JSON en `data/` | provisorio |
+| LLM | `data/analisis/llm.json` | submuestra validada |
 
-### 2. El corpus en cifras
+## Preparación
 
-Métricas básicas:
-
-- noticias;
-- medios;
-- palabras;
-- párrafos;
-- período.
-
-Fuente:
-
-```text
-data/analisis/metricas_basicas.json
-```
-
-La primera versión implementa cuatro pantallas: apertura, corpus en cifras,
-menciones específicas y presencia temporal.
-
-La composición por medio se integra en la pantalla del corpus.
-
-### 3. Sociólogo es la forma más representada
-
-Comparación de:
-
-- sociología;
-- sociólogo;
-- socióloga;
-- sociológico/a.
-
-La pantalla debe distinguir:
-
-- noticias con aparición;
-- apariciones totales;
-- porcentaje de noticias.
-
-Fuente:
+La app se prepara con:
 
 ```text
-data/analisis/menciones.json
+src/09_preparar_app.R
 ```
 
-### 4. Una presencia estable en los medios
-
-Heatmap mensual con:
-
-- años en filas;
-- meses en columnas;
-- cantidad de noticias por celda;
-- intensidad relativa dentro del período.
-
-Fuente:
-
-```text
-data/analisis/metricas_basicas.json
-```
-
-La composición por medio describe la estructura del corpus, no la importancia
-objetiva de cada medio.
-
-## Capas futuras
-
-STM, diccionarios de entidades y LLM podrán incorporarse como pantallas
-separadas. Cada capa debe conservar su propio origen y estado metodológico.
-
-No se incorporará una capa a la aplicación hasta que exista un JSON
-reproducible y una definición clara de sus unidades.
-
-## Arquitectura
+El flujo es:
 
 ```text
 data/raw/corpus_4medios_2024-2026.csv
-              │
-              ▼
+              ↓
        scripts R de análisis
-              │
-              ▼
-       data/analisis/*.json
-              │
-              ▼
-   script de preparación de la app
-              │
-              ▼
-      data/app/app_data.json
-              │
-              ▼
-          app/index.html
+              ↓
+        data/analisis/
+              ↓
+       src/09_preparar_app.R
+              ↓
+       data/app/app_data.json
+              ↓
+           app/index.html
 ```
 
-La aplicación será HTML, CSS y JavaScript sin backend ni base de datos.
+## Presentación
+
+- toda cifra debe tener unidad y denominador;
+- la composición por medio describe el corpus, no importancia objetiva;
+- el STM debe identificarse como exploratorio;
+- los datos ficticios deben identificarse como ficticios;
+- las pantallas LLM no deben publicarse como resultados mientras no exista un
+  piloto metodológico cerrado.

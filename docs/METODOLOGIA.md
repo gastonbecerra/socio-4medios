@@ -72,6 +72,10 @@ a una mención central. Es una coincidencia léxica según una regla explícita.
 01_metricas_basicas.R
     ↓
 02_menciones.R
+    ↓
+04_analisis_stm.R
+    ↓
+09_preparar_app.R
 ```
 
 ### Exploración
@@ -111,6 +115,61 @@ Para cada categoría distingue:
 Las categorías pueden superponerse. Sus cantidades no deben sumarse como si
 fueran conjuntos disjuntos.
 
+### STM exploratorio
+
+`src/04_analisis_stm.R` ajusta directamente sobre noticias completas un STM de
+15 tópicos con semilla `123`. El modelo elimina las formas léxicas de
+Sociología antes de modelar, pero no excluye párrafos ni noticias completas.
+Sus salidas son:
+
+```text
+data/analisis/stm/
+data/analisis/stm.json
+```
+
+También genera `documentos_representativos.csv`, con las 20 noticias de mayor
+peso para cada tópico.
+
+`src/05_explorar_stm.R` abre un explorador Shiny para revisar esas noticias.
+Muestra los tópicos ordenados por predominancia —cantidad de noticias cuyo
+tópico dominante es cada uno— y permite guardar:
+
+- títulos de trabajo;
+- notas de revisión;
+- la decisión de omitir o incluir cada tópico en la pantalla 5.
+
+Estos datos se guardan en `data/analisis/stm/etiquetas_revisadas.csv`.
+
+El STM es exploratorio. Sus tópicos y etiquetas no son categorías sustantivas
+definitivas.
+
+### Preparación de la aplicación
+
+`src/09_preparar_app.R` combina los JSON disponibles y escribe:
+
+```text
+data/app/app_data.json
+```
+
+El script no ejecuta STM ni LLM: solo empaqueta resultados ya calculados.
+
+### Análisis LLM
+
+`src/07_analisis_llm.R` selecciona una cantidad limitada de documentos de
+`data/llm/muestra_topicos.csv` y ejecuta el análisis con `ellmer`. La cantidad
+se controla con `WRAPPED_LLM_PILOT_N` y la selección aleatoria reproducible con
+`WRAPPED_LLM_SAMPLE_MODE` y `WRAPPED_LLM_SAMPLE_SEED`.
+
+`src/08_validar_anotaciones_llm.R` valida las respuestas y genera
+`data/analisis/llm.json`, con frecuencias de:
+
+- sociólogos y sociólogas;
+- roles;
+- instituciones;
+
+Estas dimensiones se calculan sobre la submuestra válida, no sobre todo el
+corpus. Los valores `null` y los elementos vacíos se omiten.
+
 ## Capas futuras
 
 ### Diccionarios
@@ -125,19 +184,11 @@ Son una capa distinta del análisis de menciones. Permitirán contar
 coincidencias de personas, instituciones o autores mediante variantes
 normalizadas.
 
-### STM
-
-El modelado de tópicos queda fuera del pipeline actual. Si se incorpora,
-deberá leer el corpus local y guardar sus resultados derivados dentro de
-`data/`, sin depender del proyecto fuente original.
-
-Las etiquetas STM serán exploratorias y no equivaldrán automáticamente a
-categorías sustantivas.
-
 ### LLM
 
-La anotación con LLM continúa fuera de alcance hasta completar un piloto
-metodológico. Sus condiciones están documentadas en `docs/LLM.md`.
+La anotación con LLM se mantiene como una capa exploratoria sobre una
+submuestra, separada de las métricas generales del corpus. Requiere revisión
+sustantiva adicional antes de generalizar sus resultados.
 
 ## Limitaciones
 
