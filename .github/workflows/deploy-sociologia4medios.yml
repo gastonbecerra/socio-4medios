@@ -38,6 +38,8 @@ jobs:
             pages-site/sociologia4medios/social-preview.png
           cp app/recursossociologicos-logo.png \
             pages-site/sociologia4medios/recursossociologicos-logo.png
+          cp "app/La sociología en medios argentinos.png" \
+            "pages-site/sociologia4medios/La sociología en medios argentinos.png"
 
       - name: Publicar en gh-pages
         shell: bash
