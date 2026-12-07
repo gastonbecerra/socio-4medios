@@ -1,0 +1,50 @@
+name: Publicar Sociología en los medios
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio de análisis
+        uses: actions/checkout@v4
+
+      - name: Descargar el sitio de GitHub Pages
+        uses: actions/checkout@v4
+        with:
+          repository: gastonbecerra/sociologia-uflo
+          ref: gh-pages
+          token: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+          path: pages-site
+
+      - name: Preparar la aplicación
+        shell: bash
+        run: |
+          mkdir -p pages-site/sociologia4medios/data/app
+          cp app/index.html pages-site/sociologia4medios/index.html
+          sed -i 's|../data/app/app_data.json|./data/app/app_data.json|g' \
+            pages-site/sociologia4medios/index.html
+          cp data/app/app_data.json \
+            pages-site/sociologia4medios/data/app/app_data.json
+
+      - name: Publicar en gh-pages
+        shell: bash
+        run: |
+          cd pages-site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sociologia4medios
+          if git diff --cached --quiet; then
+            echo "No hay cambios para publicar."
+          else
+            git commit -m "Actualizar Sociología en los medios"
+            git push origin gh-pages
+          fi

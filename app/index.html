@@ -103,6 +103,43 @@
       background: white;
       cursor: pointer;
     }
+    .share-box {
+      margin-top: 28px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .share-box h3 { margin-bottom: 6px; }
+    .share-box p { margin-bottom: 14px; color: var(--muted); }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .share-actions a, .share-actions button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      background: white;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .share-actions a:hover, .share-actions button:hover {
+      background: white;
+      box-shadow: 0 3px 10px #21172d18;
+    }
+    .share-status {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
     .author-legend {
       display: flex;
       gap: 18px;
@@ -332,6 +369,7 @@
   <script>
     const app = document.querySelector("#app");
     const dataUrl = "../data/app/app_data.json";
+    const projectUrl = "http://recursossociologicos.ar/sociologia4medios";
     const screenCount = 10;
     const representativeTopicThreshold = 0.5;
     let data;
@@ -364,6 +402,52 @@
         <span class="progress">${screen + 1} / ${screenCount}</span>
         <button onclick="move(1)" ${screen === screenCount - 1 ? "disabled" : ""}>Siguiente →</button>
       </div>`;
+    }
+
+    function shareUrl() {
+      return projectUrl;
+    }
+
+    async function shareProject() {
+      const shareData = {
+        title: "Sociología en los medios",
+        text: "Sociología en los medios: una exploración del corpus de noticias.",
+        url: shareUrl()
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            showShareStatus("No se pudo abrir el menú de compartir.");
+          }
+        }
+      } else {
+        await copyShareLink();
+      }
+    }
+
+    async function copyShareLink() {
+      const url = shareUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = url;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+      showShareStatus("Enlace copiado.");
+    }
+
+    function showShareStatus(message) {
+      const status = document.querySelector("#share-status");
+      if (status) status.textContent = message;
     }
 
     function cover() {
@@ -866,9 +950,28 @@
               <li>4 medios: Infobae, Perfil, La Nación y Clarín.</li>
             </ul>
             
-            <p><b>Información metodológica:</b>
-              <a href="https://github.com/gastonbecerra/socio-medios-wrapped/blob/master/METODOLOGIA.md"
-                target="_blank" rel="noopener">ver metodología en el repositorio</a></p>
+          <p><b>Información metodológica:</b>
+            <a href="https://github.com/gastonbecerra/socio-medios-wrapped/blob/master/METODOLOGIA.md"
+              target="_blank" rel="noopener">ver metodología en el repositorio</a></p>
+        </div>
+        <div class="share-box">
+          <h3>Compartir este proyecto</h3>
+          <p>Difundí esta exploración sobre la presencia de la Sociología en los medios.</p>
+          <div class="share-actions">
+            <button onclick="shareProject()">Compartir</button>
+            <button onclick="copyShareLink()">Copiar enlace</button>
+            <a href="https://wa.me/?text=${encodeURIComponent("Sociología en los medios " + shareUrl())}"
+              target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent("Sociología en los medios")}&url=${encodeURIComponent(shareUrl())}"
+              target="_blank" rel="noopener">X</a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl())}"
+              target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl())}"
+              target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:?subject=${encodeURIComponent("Sociología en los medios")}&body=${encodeURIComponent("Te comparto este proyecto: " + shareUrl())}">
+              Correo</a>
+          </div>
+          <p id="share-status" class="share-status" aria-live="polite"></p>
         </div>
         ${navigation()}
       </section>`;
