@@ -68,6 +68,9 @@ stm_representativos_path <- file.path(
   "documentos_representativos.csv"
 )
 llm_path <- file.path(root, "data", "analisis", "llm.json")
+autores_clasicos_path <- file.path(
+  root, "data", "analisis", "autores_clasicos.json"
+)
 stm <- if (file.exists(stm_path)) {
   read_json(stm_path, simplifyVector = FALSE)
 } else {
@@ -94,6 +97,11 @@ stm_representativos <- if (file.exists(stm_representativos_path)) {
 }
 llm <- if (file.exists(llm_path)) {
   read_json(llm_path, simplifyVector = FALSE)
+} else {
+  NULL
+}
+autores_clasicos <- if (file.exists(autores_clasicos_path)) {
+  read_json(autores_clasicos_path, simplifyVector = FALSE)
 } else {
   NULL
 }
@@ -177,6 +185,7 @@ app_data <- list(
   stm_etiquetas = stm_annotations,
   stm_representativos = stm_representativos,
   llm = llm,
+  autores_clasicos = autores_clasicos,
   capas_futuras = list(
     llm = list(
       estado = if (is.null(llm)) "pendiente" else "submuestra_validada",

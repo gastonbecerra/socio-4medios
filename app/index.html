@@ -103,6 +103,64 @@
       background: white;
       cursor: pointer;
     }
+    .author-legend {
+      display: flex;
+      gap: 18px;
+      margin: 18px 0 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .author-legend span::before {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 5px;
+      border-radius: 50%;
+      content: "";
+    }
+    .author-legend .full::before { background: var(--accent); }
+    .author-legend .surname::before { background: #f08a4b; }
+    .author-toggle {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0 8px;
+    }
+    .author-toggle button.active {
+      color: white;
+      background: var(--accent);
+    }
+    .author-chart-row {
+      margin: 18px 0;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .author-chart-name {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+    }
+    .author-bar-line {
+      display: grid;
+      grid-template-columns: 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .author-bar-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #eee;
+    }
+    .author-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .author-bar-fill.completo { background: var(--accent); }
+    .author-bar-fill.apellido { background: #f08a4b; }
     .bar-row, .mention-row { margin: 18px 0; }
     .bar-header, .mention-label {
       display: flex;
@@ -230,6 +288,12 @@
       text-align: left;
     }
     .choice.selected, .choice:hover { border-color: var(--accent); background: var(--soft); }
+    .choice.correct { border-color: #198754; background: #e9f7ef; }
+    .choice.incorrect { border-color: #c0392b; background: #fcebea; }
+    .choice:disabled { cursor: default; opacity: 1; }
+    .choice-mark { float: right; font-size: 22px; font-weight: 700; }
+    .choice.correct .choice-mark { color: #198754; }
+    .choice.incorrect .choice-mark { color: #c0392b; }
     .choice small { display: block; margin-top: 3px; color: var(--muted); }
     .selection-result { margin-top: 20px; padding: 14px; border-radius: 12px; background: var(--soft); }
     .actions {
@@ -269,9 +333,13 @@
     const app = document.querySelector("#app");
     const dataUrl = "../data/app/app_data.json";
     const screenCount = 10;
+    const representativeTopicThreshold = 0.5;
     let data;
     let screen = 0;
     let selectedAuthor = null;
+    let authorSearchMode = "completo";
+    let authorFeedback = null;
+    let authorFeedbackTimer = null;
 
     const fmt = value => Number(value || 0).toLocaleString("es-AR");
     const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -439,9 +507,10 @@
         .find(value => Number(value.topic) === Number(topic)) || {};
       const title = revision.titulo_revisado || item?.label || `Tópico ${topic}`;
       const news = list(data.stm_representativos)
-        .filter(value => Number(value.topic) === Number(topic))
+        .filter(value => Number(value.topic) === Number(topic) &&
+          Number(value.peso_topic) >= representativeTopicThreshold)
         .sort((a, b) => Number(a.rank) - Number(b.rank))
-        .slice(0, 5);
+        .slice(0, 10);
       const rows = news.length ? news.map(value => {
         const headline = esc(value.titulo || "Sin título");
         const linkedHeadline = value.url
@@ -460,12 +529,14 @@
           aria-label="Noticias representativas">
           <div class="modal-header">
             <div>
-              <div class="eyebrow">Noticias representativas</div>
+          <div class="eyebrow">Noticias representativas · peso de tópico ≥ 0,5</div>
               <h3>${esc(title)}</h3>
             </div>
             <button class="modal-close" onclick="closeTopic()" aria-label="Cerrar">×</button>
           </div>
           ${rows}
+          <p class="method-note">Se muestran hasta 10 noticias con peso de
+            tópico igual o mayor a 0,5, ordenadas por representatividad.</p>
         </section>
       </div>`);
     }
@@ -475,6 +546,8 @@
       return `<section class="story">
         <div class="eyebrow">Temas del corpus</div>
         <h2>La Sociología habla de muchos temas</h2>
+        <p class="lead">Podés hacer click en un tema para ver noticias
+          representativas.</p>
         ${available ? `<div class="panel">${topicRows()}</div>` :
           `<p class="lead">Esta pantalla queda preparada para las asignaciones
             del modelo STM.</p>`}
@@ -482,78 +555,154 @@
       </section>`;
     }
 
-    const demoEntities = {
-      autores: [["Karl Marx", 56], ["Max Weber", 43], ["Émile Durkheim", 31],
-        ["Pierre Bourdieu", 27], ["Michel Foucault", 21],
-        ["Erving Goffman", 19], ["Norbert Elias", 16],
-        ["Talcott Parsons", 14], ["Howard Becker", 12],
-        ["W. E. B. Du Bois", 10]]
-    };
+    function classicAuthors() {
+      return list(data.autores_clasicos && data.autores_clasicos.autores)
+        .filter(item => item.nombre && item.frecuencia !== null &&
+          item.frecuencia !== undefined);
+    }
 
-    function demoBars(items) {
-      const max = Math.max(...items.map(item => item[1]), 1);
-      return `<div class="demo-list">${items.map(item => `<div class="demo-item">
-        <div class="demo-item-header"><span>${esc(item[0])}</span><strong>${item[1]}</strong></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${item[1] / max * 100}%"></div></div>
-      </div>`).join("")}</div>`;
+    function classicSurnameAuthors() {
+      return list(data.autores_clasicos && data.autores_clasicos.autores_apellido)
+        .filter(item => item.nombre && item.frecuencia !== null &&
+          item.frecuencia !== undefined);
+    }
+
+    function rankedClassicAuthors() {
+      const surnames = Object.fromEntries(
+        classicSurnameAuthors().map(item => [item.nombre, item])
+      );
+      return classicAuthors().map(item => ({
+        nombre: item.nombre,
+        completo: Number(item.frecuencia),
+        apellido: Number(surnames[item.nombre]?.frecuencia || 0)
+      })).sort((a, b) =>
+        Math.max(b.completo, b.apellido) - Math.max(a.completo, a.apellido) ||
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      );
     }
 
     function chooseAuthor(name) {
       selectedAuthor = name;
+      const authors = classicAuthors().slice().sort((a, b) =>
+        Number(b.frecuencia) - Number(a.frecuencia) ||
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      );
+      authorFeedback = {
+        selected: name,
+        correct: name === authors[0]?.nombre
+      };
+      render();
+      if (authorFeedbackTimer) clearTimeout(authorFeedbackTimer);
+      authorFeedbackTimer = setTimeout(() => {
+        authorFeedback = null;
+        screen = 8;
+        render();
+      }, 1000);
+    }
+
+    function chooseAuthorSearchMode(mode) {
+      authorSearchMode = mode;
       render();
     }
 
     function authorInteractionScreen() {
-      const authors = demoEntities.autores;
-      const selected = authors.find(item => item[0] === selectedAuthor);
-      const choices = authors.map(item => `<button class="choice ${item[0] === selectedAuthor ? "selected" : ""}"
-        onclick="chooseAuthor('${esc(item[0]).replace(/'/g, "\\'")}')">
-        <b>${esc(item[0])}</b>
-        <small>¿Aparece entre los más mencionados?</small>
-      </button>`).join("");
+      const authors = classicAuthors().slice().sort((a, b) =>
+        Number(b.frecuencia) - Number(a.frecuencia) ||
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      ).slice(0, 5).sort((a, b) =>
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      );
+      if (!authors.length) {
+        return `<section class="story">
+          ${status("Búsqueda de autores clásicos todavía no ejecutada")}
+          <div class="eyebrow">Una pregunta para recorrer el corpus</div>
+          <h2>¿Qué autor clásico aparece más?</h2>
+          <p class="lead">Esta pantalla se activará cuando se ejecute la búsqueda
+            del diccionario sobre el corpus completo.</p>
+          ${navigation()}
+        </section>`;
+      }
+      const choices = authors.map(item => {
+        const selected = authorFeedback &&
+          item.nombre === authorFeedback.selected;
+        const state = selected
+          ? (authorFeedback.correct ? "correct" : "incorrect")
+          : "";
+        const mark = selected
+          ? `<span class="choice-mark">${authorFeedback.correct ? "✓" : "✕"}</span>`
+          : "";
+        return `<button class="choice ${state}" ${authorFeedback ? "disabled" : ""}
+          onclick="chooseAuthor('${esc(item.nombre).replace(/'/g, "\\'")}')">
+          <b>${esc(item.nombre)}</b>${mark}
+        </button>`;
+      }).join("");
       return `<section class="story">
-        ${status("Provisorio · datos ficticios de demostración")}
         <div class="eyebrow">Una pregunta para recorrer el corpus</div>
         <h2>¿Qué autor clásico aparece más?</h2>
         <p class="lead">Elegí una opción y después vemos el resultado del conteo
-          exploratorio.</p>
+          sobre el corpus completo.</p>
         <div class="choice-grid">${choices}</div>
-        ${selected ? `<div class="selection-result">
-          Elegiste <b>${esc(selected[0])}</b>. El resultado se muestra en la
-          pantalla siguiente.
-        </div>` : ""}
         ${navigation()}
       </section>`;
     }
 
     function authorResultsScreen() {
-      const authors = list(demoEntities.autores)
-        .slice()
-        .sort((a, b) => String(a[0]).localeCompare(String(b[0]), "es"));
-      const top = authors.slice(0, 10);
-      return `<section class="story">
-        ${status("Provisorio · datos ficticios de demostración")}
-        <div class="eyebrow">Autores clásicos</div>
-        <h2>Autores clásicos con mayor presencia</h2>
-        <p class="lead">Las menciones aparecen entre paréntesis y están
-          ordenadas alfabéticamente.</p>
-        <div class="panel"><div class="author-list">${top.map(item =>
-          `<div>${esc(item[0])} (${fmt(item[1])})</div>`).join("")}</div>
-          <button class="secondary-button" onclick="openAuthorList()">
-            Ver la lista completa
-          </button>
+      const valueKey = authorSearchMode === "apellido" ? "apellido" : "completo";
+      const ranked = rankedClassicAuthors().sort((a, b) =>
+        Number(b[valueKey]) - Number(a[valueKey]) ||
+        String(a.nombre).localeCompare(String(b.nombre), "es")
+      );
+      if (!ranked.length) {
+        return `<section class="story">
+          ${status("Búsqueda de autores clásicos todavía no ejecutada")}
+          <div class="eyebrow">Resultado de la búsqueda</div>
+          <h2>Top de autores clásicos</h2>
+          <p class="lead">Todavía no hay resultados para mostrar.</p>
+          ${navigation()}
+        </section>`;
+      }
+      const max = Math.max(...ranked.map(item => item[valueKey]), 1);
+      const rows = ranked.map(item => `<div class="author-chart-row">
+        <div class="author-chart-name">
+          <span>${esc(item.nombre)}</span>
         </div>
+        <div class="author-bar-line">
+          <div class="author-bar-track"><div class="author-bar-fill ${valueKey}"
+            style="width:${item[valueKey] / max * 100}%"></div></div>
+          <span>${fmt(item[valueKey])}</span>
+        </div>
+      </div>`).join("");
+      return `<section class="story">
+        <div class="eyebrow">Autores clásicos</div>
+        <h2>Los clásicos nos siguen interpelando</h2>
+        <div class="panel">
+          <div class="author-toggle">
+            <button class="${authorSearchMode === "completo" ? "active" : ""}"
+              onclick="chooseAuthorSearchMode('completo')">
+              Nombre completo
+            </button>
+            <button class="${authorSearchMode === "apellido" ? "active" : ""}"
+              onclick="chooseAuthorSearchMode('apellido')">
+              Apellido
+            </button>
+          </div>
+          <div class="author-chart">${rows}</div>
+        </div>
+        <p class="method-note">Método: dos búsquedas literales independientes
+          sobre el corpus completo de
+          ${fmt(data.autores_clasicos.documentos_corpus)} documentos: nombre
+          completo y apellido. La frecuencia cuenta menciones encontradas y el
+          resultado no utiliza LLM.</p>
         ${navigation()}
       </section>`;
     }
 
     function openAuthorList() {
-      const authors = list(demoEntities.autores)
-        .slice()
-        .sort((a, b) => String(a[0]).localeCompare(String(b[0]), "es"));
+      const authors = rankedClassicAuthors();
       const rows = authors.map(item =>
         `<div class="modal-news"><div class="modal-news-title">
-          ${esc(item[0])} (${fmt(item[1])})
+          ${esc(item.nombre)} · nombre completo: ${fmt(item.completo)}
+          · apellido: ${fmt(item.apellido)}
         </div></div>`).join("");
       closeTopic();
       document.body.insertAdjacentHTML("beforeend", `<div class="modal-backdrop"
@@ -715,10 +864,10 @@
         presenceScreen,
         topicsScreen,
          peopleRolesScreen,
-        () => llmScreen(
-          "Instituciones vinculadas con la Sociología",
-          "instituciones",
-          "nombre"
+         () => llmScreen(
+           "Y muchos lugares donde se hacen Sociología",
+           "instituciones",
+           "nombre"
         ),
         authorInteractionScreen,
         authorResultsScreen,

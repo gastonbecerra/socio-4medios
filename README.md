@@ -36,9 +36,9 @@ data/
 ├── diccionarios/         diccionarios activos
 └── app/                  JSON final para la aplicación
 
-src/                      scripts R numerados
+src/                      scripts R numerados y prompt activo
 app/                      aplicación web estática
-docs/                     documentación activa
+METODOLOGIA.md            documentación metodológica
 archivo/                  prototipos y resultados heredados
 ```
 
@@ -51,13 +51,14 @@ Rscript src/00_explorar_corpus.R
 Rscript src/01_metricas_basicas.R
 Rscript src/02_menciones.R
 Rscript src/04_analisis_stm.R
-Rscript src/07_analisis_llm.R
-Rscript src/08_validar_anotaciones_llm.R
+Rscript src/10_analisis_diccionarios.R
 Rscript src/09_preparar_app.R
 ```
 
 `00_explorar_corpus.R` solo muestra análisis en consola. Los scripts 01–04
-generan análisis reproducibles; el 09 combina los resultados para la app.
+generan análisis reproducibles. El script 10 ejecuta búsquedas locales de
+diccionario. Los scripts 07–08 solo deben ejecutarse con autorización explícita
+para realizar consultas LLM. El 09 combina los resultados para la app.
 
 Los resultados principales se escriben en:
 
@@ -67,6 +68,7 @@ data/analisis/menciones.json
 data/analisis/stm/
 data/analisis/llm.json
 data/analisis/stm.json
+data/analisis/autores_clasicos.json
 data/app/app_data.json
 ```
 
@@ -91,11 +93,8 @@ deberá servirse mediante HTTP, no abrirse directamente con `file://`.
 
 ## Documentación
 
-- `docs/METODOLOGIA.md`: corpus, filtros, unidades y pipeline.
-- `docs/VISUALIZACIONES.md`: pantallas, métricas y contrato visual.
+- `METODOLOGIA.md`: corpus, filtros, unidades, decisiones ad hoc y pipeline.
 - `src/anotacion_llm.md`: prompt activo y condiciones del análisis LLM.
-- `docs/DEPLOY.md`: ejecución local y despliegue estático.
-- `src/anotacion_llm.md`: prompt activo para el análisis LLM.
 
 ## Reglas
 
@@ -103,6 +102,7 @@ deberá servirse mediante HTTP, no abrirse directamente con `file://`.
 - Los JSON derivados se regeneran mediante scripts R.
 - Los resultados analíticos no se mezclan con el corpus crudo.
 - Las métricas deben indicar su unidad y denominador.
-- El STM se presenta únicamente como exploratorio; el LLM no se presenta como
-  resultado porque todavía no fue ejecutado.
+- El STM se presenta únicamente como exploratorio.
+- El LLM es una capa de submuestra y no se vuelve a consultar sin autorización
+  explícita.
 - No se guardan claves API, credenciales ni datos sensibles en el repositorio.

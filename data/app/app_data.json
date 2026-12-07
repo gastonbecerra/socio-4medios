@@ -13861,6 +13861,136 @@
       ]
     }
   },
+  "autores_clasicos": {
+    "estado": "analisis_local",
+    "corpus": "data/raw/corpus_4medios_2024-2026.csv",
+    "documentos_corpus": 4145,
+    "diccionario": "data/diccionarios/autores_clasicos.csv",
+    "autores": [
+      {
+        "nombre": "Pierre Bourdieu",
+        "frecuencia": 44,
+        "documentos": 37,
+        "variantes": "Pierre Bourdieu"
+      },
+      {
+        "nombre": "Michel Foucault",
+        "frecuencia": 41,
+        "documentos": 31,
+        "variantes": "Michel Foucault"
+      },
+      {
+        "nombre": "Max Weber",
+        "frecuencia": 40,
+        "documentos": 34,
+        "variantes": "Max Weber"
+      },
+      {
+        "nombre": "Karl Marx",
+        "frecuencia": 30,
+        "documentos": 29,
+        "variantes": "Karl Marx"
+      },
+      {
+        "nombre": "Émile Durkheim",
+        "frecuencia": 19,
+        "documentos": 18,
+        "variantes": "Émile Durkheim | Emile Durkheim"
+      },
+      {
+        "nombre": "Erving Goffman",
+        "frecuencia": 17,
+        "documentos": 16,
+        "variantes": "Erving Goffman"
+      },
+      {
+        "nombre": "Norbert Elias",
+        "frecuencia": 7,
+        "documentos": 4,
+        "variantes": "Norbert Elias"
+      },
+      {
+        "nombre": "Howard Becker",
+        "frecuencia": 2,
+        "documentos": 2,
+        "variantes": "Howard Becker"
+      },
+      {
+        "nombre": "Talcott Parsons",
+        "frecuencia": 2,
+        "documentos": 1,
+        "variantes": "Talcott Parsons"
+      },
+      {
+        "nombre": "W. E. B. Du Bois",
+        "frecuencia": 1,
+        "documentos": 1,
+        "variantes": "W. E. B. Du Bois | W. E. B. DuBois"
+      }
+    ],
+    "autores_apellido": [
+      {
+        "nombre": "Michel Foucault",
+        "frecuencia": 187,
+        "documentos": 48,
+        "variantes": "Foucault"
+      },
+      {
+        "nombre": "Karl Marx",
+        "frecuencia": 143,
+        "documentos": 83,
+        "variantes": "Marx"
+      },
+      {
+        "nombre": "Pierre Bourdieu",
+        "frecuencia": 81,
+        "documentos": 44,
+        "variantes": "Bourdieu"
+      },
+      {
+        "nombre": "Max Weber",
+        "frecuencia": 74,
+        "documentos": 52,
+        "variantes": "Weber"
+      },
+      {
+        "nombre": "Émile Durkheim",
+        "frecuencia": 54,
+        "documentos": 31,
+        "variantes": "Durkheim"
+      },
+      {
+        "nombre": "Erving Goffman",
+        "frecuencia": 20,
+        "documentos": 16,
+        "variantes": "Goffman"
+      },
+      {
+        "nombre": "Norbert Elias",
+        "frecuencia": 20,
+        "documentos": 7,
+        "variantes": "Elias"
+      },
+      {
+        "nombre": "W. E. B. Du Bois",
+        "frecuencia": 17,
+        "documentos": 3,
+        "variantes": "Du Bois"
+      },
+      {
+        "nombre": "Howard Becker",
+        "frecuencia": 12,
+        "documentos": 8,
+        "variantes": "Becker"
+      },
+      {
+        "nombre": "Talcott Parsons",
+        "frecuencia": 10,
+        "documentos": 8,
+        "variantes": "Parsons"
+      }
+    ]
+  },
   "capas_futuras": {
     "llm": {
       "estado": "submuestra_validada",

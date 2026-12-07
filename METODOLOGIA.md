@@ -117,9 +117,10 @@ fueran conjuntos disjuntos.
 
 ### STM exploratorio
 
-`src/04_analisis_stm.R` ajusta directamente sobre noticias completas un STM de
-15 tópicos con semilla `123`. El modelo elimina las formas léxicas de
-Sociología antes de modelar, pero no excluye párrafos ni noticias completas.
+`src/04_analisis_stm.R` ajusta directamente sobre noticias completas —título y
+texto— un STM de 15 tópicos con semilla `123`. El modelo elimina las formas
+léxicas de Sociología antes de modelar, pero no excluye párrafos ni noticias
+completas.
 Sus salidas son:
 
 ```text
@@ -143,6 +144,15 @@ Estos datos se guardan en `data/analisis/stm/etiquetas_revisadas.csv`.
 El STM es exploratorio. Sus tópicos y etiquetas no son categorías sustantivas
 definitivas.
 
+#### Decisiones ad hoc para la pantalla 5
+
+- El tópico 1 quedó marcado como excluido (`omitir = TRUE`) porque no resultaba
+  pertinente para la narrativa de la Sociología en este corpus.
+- La aplicación muestra hasta 10 noticias representativas por tópico.
+- Solo se consideran noticias con `peso_topic >= 0,5`, para evitar asignaciones
+  débiles y no basar la explicación en casos extremos.
+- Las noticias se ordenan por representatividad y conservan su enlace original.
+
 ### Preparación de la aplicación
 
 `src/09_preparar_app.R` combina los JSON disponibles y escribe:
@@ -155,10 +165,11 @@ El script no ejecuta STM ni LLM: solo empaqueta resultados ya calculados.
 
 ### Análisis LLM
 
-`src/07_analisis_llm.R` selecciona una cantidad limitada de documentos de
-`data/llm/muestra_topicos.csv` y ejecuta el análisis con `ellmer`. La cantidad
-se controla con `WRAPPED_LLM_PILOT_N` y la selección aleatoria reproducible con
-`WRAPPED_LLM_SAMPLE_MODE` y `WRAPPED_LLM_SAMPLE_SEED`.
+`src/07_analisis_llm.R` selecciona una submuestra aleatoria reproducible y
+ejecuta el análisis con `ellmer`. La corrida actualmente conservada contiene
+415 documentos válidos, aproximadamente el 10% del corpus, y excluye el tópico
+1. La muestra usa la semilla `20261210` y se guarda en
+`data/llm/muestra_actual.csv`.
 
 `src/08_validar_anotaciones_llm.R` valida las respuestas y genera
 `data/analisis/llm.json`, con frecuencias de:
@@ -170,19 +181,40 @@ se controla con `WRAPPED_LLM_PILOT_N` y la selección aleatoria reproducible con
 Estas dimensiones se calculan sobre la submuestra válida, no sobre todo el
 corpus. Los valores `null` y los elementos vacíos se omiten.
 
-## Capas futuras
+Decisiones de validación y normalización:
+
+- Los roles solo admiten los tokens definidos en `src/anotacion_llm.md`.
+- Variantes no permitidas, como `autora` o `sociologo`, se normalizan como
+  `otro`, que la aplicación muestra como “Otro rol / No es claro”.
+- Las instituciones `UBA`, `Universidad de Buenos Aires` y
+  `Universidad de Buenos Aires (UBA)` se combinan en la app.
+- Las etiquetas genéricas `sociología`, `sociólogo/a`, `null` y vacías se
+  excluyen de las dimensiones visibles.
+- Estas normalizaciones se aplican al empaquetar la app y no modifican las
+  respuestas crudas.
+- No se ejecutarán nuevas consultas LLM sin autorización explícita.
 
 ### Diccionarios
 
-Los diccionarios activos se guardan en:
+`src/10_analisis_diccionarios.R` ejecuta búsquedas locales sobre el corpus
+completo. No usa LLM.
+
+El diccionario inicial es `data/diccionarios/autores_clasicos.csv` y contiene
+10 autores. El script realiza dos búsquedas independientes:
+
+1. variantes de nombre completo;
+2. apellido aislado.
+
+Para cada autor calcula cantidad total de menciones y cantidad de documentos
+con al menos una coincidencia. Escribe:
 
 ```text
-data/diccionarios/
+data/analisis/autores_clasicos.json
 ```
 
-Son una capa distinta del análisis de menciones. Permitirán contar
-coincidencias de personas, instituciones o autores mediante variantes
-normalizadas.
+La pantalla 8 ofrece las cinco opciones con más menciones por nombre completo,
+las muestra en orden alfabético y da feedback inmediato. La pantalla 9 permite
+alternar el gráfico entre nombre completo y apellido.
 
 ### LLM
 
